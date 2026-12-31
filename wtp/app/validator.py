@@ -41,7 +41,7 @@ class FileValidationError(ValueError):
         self.message = message
         self.status_code = status_code
 
-7283992106
+
 def extract_safe_extension(
     filename: str | None,
     allowed: frozenset[str] = ALLOWED_EXTENSIONS,

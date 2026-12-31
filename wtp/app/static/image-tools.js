@@ -2819,6 +2819,324 @@
     root.appendChild(work);
   }
 
+  // =========================================================================
+  // 15. CHANGE IMAGE DPI (Real PNG pHYs chunk & JPEG JFIF density writer)
+  // =========================================================================
+  function crc32Bytes(buf) {
+    const tbl = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      tbl[i] = c >>> 0;
+    }
+    let c = 0xffffffff;
+    for (let i = 0; i < buf.length; i++) c = tbl[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  function setPngDpi(bytes, dpi) {
+    const ppm = Math.round(dpi / 0.0254);
+    const data = new Uint8Array(13);
+    data.set([0x70, 0x48, 0x59, 0x73], 0); // "pHYs"
+    const dv = new DataView(data.buffer);
+    dv.setUint32(4, ppm, false);
+    dv.setUint32(8, ppm, false);
+    data[12] = 1; // meter unit
+    const crc = crc32Bytes(data);
+    const chunk = new Uint8Array(21);
+    const cdv = new DataView(chunk.buffer);
+    cdv.setUint32(0, 9, false);
+    chunk.set(data, 4);
+    cdv.setUint32(17, crc, false);
+
+    // Strip any existing pHYs chunk and insert right after IHDR
+    const out = [bytes.slice(0, 8)];
+    let pos = 8;
+    let inserted = false;
+    while (pos + 12 <= bytes.length) {
+      const len = new DataView(bytes.buffer, bytes.byteOffset + pos, 4).getUint32(0, false);
+      const type = String.fromCharCode(bytes[pos + 4], bytes[pos + 5], bytes[pos + 6], bytes[pos + 7]);
+      const full = bytes.slice(pos, pos + 12 + len);
+      if (type !== "pHYs") out.push(full);
+      if (type === "IHDR" && !inserted) { out.push(chunk); inserted = true; }
+      pos += 12 + len;
+    }
+    return new Blob(out, { type: "image/png" });
+  }
+
+  function setJpegDpi(bytes, dpi) {
+    const copy = new Uint8Array(bytes);
+    if (copy.length > 18 && copy[0] === 0xff && copy[1] === 0xd8 && copy[2] === 0xff && copy[3] === 0xe0) {
+      const tag = String.fromCharCode(copy[6], copy[7], copy[8], copy[9]);
+      if (tag === "JFIF") {
+        copy[13] = 1; // dots per inch
+        copy[14] = (dpi >>> 8) & 0xff;
+        copy[15] = dpi & 0xff;
+        copy[16] = (dpi >>> 8) & 0xff;
+        copy[17] = dpi & 0xff;
+        return new Blob([copy], { type: "image/jpeg" });
+      }
+    }
+    // Insert fresh JFIF APP0 header right after SOI
+    const app0 = new Uint8Array([
+      0xff, 0xe0, 0x00, 0x10,
+      0x4a, 0x46, 0x49, 0x46, 0x00,
+      0x01, 0x02, 0x01,
+      (dpi >>> 8) & 0xff, dpi & 0xff,
+      (dpi >>> 8) & 0xff, dpi & 0xff,
+      0x00, 0x00,
+    ]);
+    return new Blob([copy.slice(0, 2), app0, copy.slice(2)], { type: "image/jpeg" });
+  }
+
+  function mountDpi(root) {
+    let cur = null;
+    const work = el("div", "it-workbench");
+    work.hidden = true;
+    const previewBox = el("div", "it-preview-box");
+    const cv = document.createElement("canvas");
+    cv.className = "it-canvas";
+    const meta = el("p", "it-meta-line", "");
+    previewBox.appendChild(cv);
+    previewBox.appendChild(meta);
+
+    const side = el("div", "it-side");
+    const dpiIn = el("input", "it-input");
+    dpiIn.type = "number"; dpiIn.min = "36"; dpiIn.max = "1200"; dpiIn.value = "300";
+    const presets = el("div", "it-chip-row");
+    [72, 96, 150, 300, 600].forEach((d) => {
+      const b = el("button", "it-chip", `${d} DPI`);
+      b.type = "button";
+      b.addEventListener("click", () => { dpiIn.value = String(d); updatePrintSize(); });
+      presets.appendChild(b);
+    });
+    const fmtSel = makeFormatSelect(
+      [
+        { key: "png", label: "PNG (pHYs metadata)", short: "PNG", mime: "image/png", ext: ".png" },
+        { key: "jpg", label: "JPG (JFIF metadata)", short: "JPG", mime: "image/jpeg", ext: ".jpg" },
+      ],
+      "jpg",
+      "Output format"
+    );
+    const status = el("p", "it-status", "");
+    const saveBtn = el("button", "btn-action-red", "Save with DPI");
+    saveBtn.type = "button";
+    const changeBtn = el("button", "btn btn-outline-sm", "Change image");
+    changeBtn.type = "button";
+
+    function updatePrintSize() {
+      if (!cur) return;
+      const dpi = Math.max(36, Math.min(1200, Math.round(+dpiIn.value) || 300));
+      const wi = (cur.img.naturalWidth / dpi).toFixed(2);
+      const hi = (cur.img.naturalHeight / dpi).toFixed(2);
+      meta.textContent = `${cur.img.naturalWidth}×${cur.img.naturalHeight} px · Print size @ ${dpi} DPI: ${wi}" × ${hi}"`;
+    }
+    dpiIn.addEventListener("input", updatePrintSize);
+
+    saveBtn.addEventListener("click", async () => {
+      if (!cur) return;
+      const dpi = Math.max(36, Math.min(1200, Math.round(+dpiIn.value) || 300));
+      const fmtKey = fmtSel.value;
+      const { blob } = await encodeCanvas(cur.cv, fmtKey, 0.95, "#ffffff");
+      if (!blob) return;
+      const raw = new Uint8Array(await blob.arrayBuffer());
+      const outBlob = fmtKey === "png" ? setPngDpi(raw, dpi) : setJpegDpi(raw, dpi);
+      const ext = fmtKey === "png" ? ".png" : ".jpg";
+      const name = outName(cur.file.name, `-${dpi}dpi`, ext);
+      triggerDownload(name, outBlob);
+      status.textContent = `Saved ${name} with ${dpi} DPI metadata (${formatBytes(outBlob.size)}).`;
+      status.className = "it-status ok";
+    });
+    changeBtn.addEventListener("click", () => { cur = null; work.hidden = true; drop.hidden = false; });
+
+    side.appendChild(makeField("Target DPI", dpiIn));
+    side.appendChild(makeField("Presets", presets));
+    side.appendChild(makeField("Format", fmtSel));
+    side.appendChild(saveBtn);
+    side.appendChild(status);
+    side.appendChild(changeBtn);
+    work.appendChild(previewBox);
+    work.appendChild(side);
+
+    const drop = makeDropzone(
+      "image/*",
+      false,
+      "Drop an image to change print DPI",
+      "Writes real PNG pHYs / JPG JFIF DPI headers right in your browser",
+      ["72–1200 DPI", "PNG & JPG", "Print size"],
+      async ([file]) => {
+        try {
+          const img = await loadImage(file);
+          const c = makeScaleCanvas(img, 6000);
+          cur = { file, img, cv: c };
+          const prev = makeScaleCanvas(img, 1200);
+          cv.width = prev.width; cv.height = prev.height;
+          cv.getContext("2d").drawImage(prev, 0, 0);
+          updatePrintSize();
+          status.textContent = "";
+          drop.hidden = true;
+          work.hidden = false;
+        } catch {
+          status.textContent = "Could not load image.";
+        }
+      }
+    );
+
+    root.appendChild(drop);
+    root.appendChild(work);
+  }
+
+  // =========================================================================
+  // 16. ENHANCE IMAGE (Auto-contrast stretch + unsharp sharpen + vibrance)
+  // =========================================================================
+  function mountEnhance(root) {
+    let cur = null;
+    let autoLvl = 70;
+    let sharpAmt = 40;
+    let vibAmt = 20;
+
+    const work = el("div", "it-workbench");
+    work.hidden = true;
+    const previewBox = el("div", "it-preview-box");
+    const cv = document.createElement("canvas");
+    cv.className = "it-canvas";
+    const meta = el("p", "it-meta-line", "Hold image to compare Before / After");
+    previewBox.appendChild(cv);
+    previewBox.appendChild(meta);
+
+    const side = el("div", "it-side");
+    const autoSl = makeSlider("Auto-contrast", 0, 100, 5, autoLvl, "%", (v) => { autoLvl = v; render(); });
+    const sharpSl = makeSlider("Sharpen", 0, 100, 5, sharpAmt, "%", (v) => { sharpAmt = v; render(); });
+    const vibSl = makeSlider("Vibrance", 0, 100, 5, vibAmt, "%", (v) => { vibAmt = v; render(); });
+    const status = el("p", "it-status", "");
+
+    function processCanvas(srcCv) {
+      const w = srcCv.width;
+      const h = srcCv.height;
+      const out = document.createElement("canvas");
+      out.width = w;
+      out.height = h;
+      const ctx = out.getContext("2d");
+      ctx.drawImage(srcCv, 0, 0);
+      const id = ctx.getImageData(0, 0, w, h);
+      const d = id.data;
+
+      // Auto-levels (1st–99th luminance stretch)
+      if (autoLvl > 0) {
+        const hist = new Uint32Array(256);
+        const total = w * h;
+        for (let i = 0; i < d.length; i += 4) {
+          hist[Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2])]++;
+        }
+        let lo = 0, hi = 255, acc = 0;
+        const cut = Math.floor(total * 0.01);
+        for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= cut) { lo = v; break; } }
+        acc = 0;
+        for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc >= cut) { hi = v; break; } }
+        const span = Math.max(20, hi - lo);
+        const k = autoLvl / 100;
+        for (let i = 0; i < d.length; i += 4) {
+          for (let c = 0; c < 3; c++) {
+            const stretched = ((d[i + c] - lo) * 255) / span;
+            d[i + c] = Math.max(0, Math.min(255, Math.round(d[i + c] * (1 - k) + stretched * k)));
+          }
+        }
+      }
+
+      // Vibrance boost (gentler on already saturated pixels)
+      if (vibAmt > 0) {
+        const vk = (vibAmt / 100) * 0.65;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const avg = (r + g + b) / 3;
+          const mx = Math.max(r, g, b);
+          const amt = (1 - Math.abs(mx - avg) / 128) * vk;
+          d[i] = Math.max(0, Math.min(255, r + (r - avg) * amt));
+          d[i + 1] = Math.max(0, Math.min(255, g + (g - avg) * amt));
+          d[i + 2] = Math.max(0, Math.min(255, b + (b - avg) * amt));
+        }
+      }
+
+      // Unsharp / 3x3 sharpening convolution
+      if (sharpAmt > 0) {
+        const copy = new Uint8ClampedArray(d);
+        const sk = (sharpAmt / 100) * 0.7;
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const p = (y * w + x) * 4;
+            for (let c = 0; c < 3; c++) {
+              const lap = copy[p + c] * 5 - copy[p + c - 4] - copy[p + c + 4] - copy[p + c - w * 4] - copy[p + c + w * 4];
+              d[p + c] = Math.max(0, Math.min(255, Math.round(copy[p + c] * (1 - sk) + lap * sk)));
+            }
+          }
+        }
+      }
+      ctx.putImageData(id, 0, 0);
+      return out;
+    }
+
+    function render(showOrig = false) {
+      if (!cur) return;
+      const src = showOrig ? cur.prev : processCanvas(cur.prev);
+      cv.width = src.width; cv.height = src.height;
+      cv.getContext("2d").drawImage(src, 0, 0);
+    }
+
+    cv.addEventListener("pointerdown", () => render(true));
+    ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => cv.addEventListener(ev, () => render(false)));
+
+    const saveUI = makeSaveRow(
+      "jpg",
+      async (fmtKey) => {
+        if (!cur) return;
+        const out = processCanvas(cur.full);
+        const { blob, fmt } = await encodeCanvas(out, fmtKey, 0.94, "#ffffff");
+        if (!blob) return;
+        const name = outName(cur.file.name, "-enhanced", fmt.ext);
+        triggerDownload(name, blob);
+        status.textContent = `Saved ${name} (${formatBytes(blob.size)}).`;
+        status.className = "it-status ok";
+      },
+      (btn) => { if (cur) copyCanvasToClipboard(processCanvas(cur.prev), btn, status); }
+    );
+
+    const changeBtn = el("button", "btn btn-outline-sm", "Change image");
+    changeBtn.type = "button";
+    changeBtn.addEventListener("click", () => { cur = null; work.hidden = true; drop.hidden = false; });
+
+    side.appendChild(autoSl.wrap);
+    side.appendChild(sharpSl.wrap);
+    side.appendChild(vibSl.wrap);
+    side.appendChild(saveUI.wrap);
+    side.appendChild(status);
+    side.appendChild(changeBtn);
+    work.appendChild(previewBox);
+    work.appendChild(side);
+
+    const drop = makeDropzone(
+      "image/*",
+      false,
+      "Drop a photo to enhance",
+      "Auto-contrast normalization, crisp sharpening & natural vibrance boost",
+      ["Auto-levels", "Sharpen", "Vibrance"],
+      async ([file]) => {
+        try {
+          const img = await loadImage(file);
+          cur = { file, img, full: makeScaleCanvas(img, 3200), prev: makeScaleCanvas(img, 1100) };
+          status.textContent = "";
+          drop.hidden = true;
+          work.hidden = false;
+          render(false);
+        } catch {
+          status.textContent = "Could not load image.";
+        }
+      }
+    );
+
+    root.appendChild(drop);
+    root.appendChild(work);
+  }
+
   const MOUNTERS = {
     "image-compress": mountCompress,
     "image-resize": mountResize,
@@ -2834,6 +3152,8 @@
     "img-palette": mountPalette,
     "img-meme": mountMeme,
     "img-meta-remover": mountMetaRemover,
+    "img-dpi": mountDpi,
+    "img-enhance": mountEnhance,
   };
 
   function mount(toolId, root) {

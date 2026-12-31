@@ -341,6 +341,29 @@
       ["polyline", { points: "7,22 12,15 17,18 24,10", fill: "none", stroke: "var(--accent)", "stroke-width": "2.4" }],
       ["circle", { cx: "24", cy: "10", r: "2", fill: "var(--accent)", stroke: "none" }],
     ],
+    qr: [
+      ["rect", { x: "4", y: "4", width: "9", height: "9", fill: "var(--paper)" }],
+      ["rect", { x: "6.5", y: "6.5", width: "4", height: "4", fill: "var(--accent)", stroke: "none" }],
+      ["rect", { x: "19", y: "4", width: "9", height: "9", fill: "var(--paper)" }],
+      ["rect", { x: "21.5", y: "6.5", width: "4", height: "4", fill: "var(--accent)", stroke: "none" }],
+      ["rect", { x: "4", y: "19", width: "9", height: "9", fill: "var(--paper)" }],
+      ["rect", { x: "6.5", y: "21.5", width: "4", height: "4", fill: "var(--accent)", stroke: "none" }],
+      ["rect", { x: "18", y: "18", width: "4", height: "4", fill: "var(--ink)", stroke: "none" }],
+      ["rect", { x: "24", y: "24", width: "4", height: "4", fill: "var(--accent)", stroke: "none" }],
+    ],
+    barcode: [
+      ["rect", { x: "3", y: "6", width: "26", height: "20", fill: "var(--paper)" }],
+      ["line", { x1: "7", y1: "10", x2: "7", y2: "22", "stroke-width": "2.2" }],
+      ["line", { x1: "11", y1: "10", x2: "11", y2: "22", "stroke-width": "1.4", stroke: "var(--accent)" }],
+      ["line", { x1: "15", y1: "10", x2: "15", y2: "22", "stroke-width": "2.6" }],
+      ["line", { x1: "20", y1: "10", x2: "20", y2: "22", "stroke-width": "1.4" }],
+      ["line", { x1: "24", y1: "10", x2: "24", y2: "22", "stroke-width": "2.2", stroke: "var(--accent)" }],
+    ],
+    codebrace: [
+      ["polyline", { points: "11,7 7,7 7,14 4,16 7,18 7,25 11,25", fill: "none", stroke: "var(--accent)", "stroke-width": "2.2" }],
+      ["polyline", { points: "21,7 25,7 25,14 28,16 25,18 25,25 21,25", fill: "none", stroke: "var(--accent)", "stroke-width": "2.2" }],
+      ["circle", { cx: "16", cy: "16", r: "2", fill: "var(--ink)", stroke: "none" }],
+    ],
   };
 
   const CATEGORIES = [
@@ -352,12 +375,18 @@
     "Edit PDF",
     "PDF Security",
     "PDF Intelligence",
+    "Advanced PDF",
     "Image Tools",
     "Convert & Style",
     "Combine & Export",
     "Edit & Inspect",
     "CSV & Excel",
     "Compare, Summarise & Export",
+    "Word Tools",
+    "PowerPoint Tools",
+    "Text & Counters",
+    "Data & Markup",
+    "Encoders & Codes",
   ];
 
   // All 33 tools matching the user's screenshot
@@ -380,7 +409,7 @@
 
     // Convert to PDF
     { id: "jpg-to-pdf", title: "JPG to PDF", desc: "Convert JPG, PNG & WebP images to PDF with margins.", category: "Convert to PDF", color: "c-amber", icon: "image", accept: [".jpg", ".jpeg", ".png", ".webp"], multiple: true, minFiles: 1, maxFiles: 30, selectLabel: "Select images", actionLabel: "Convert to PDF", endpoint: "/api/tools/images-to-pdf" },
-    { id: "word-to-pdf", title: "WORD to PDF", desc: "Convert .docx, .doc, .rtf & .odt files via LibreOffice.", category: "Convert to PDF", color: "c-blue", icon: "word", accept: [".docx", ".doc", ".rtf", ".odt"], multiple: true, minFiles: 1, maxFiles: 15, officeKind: "word", selectLabel: "Select WORD files", actionLabel: "Convert to PDF", endpoint: "/api/tools/office-to-pdf" },
+    { id: "word-to-pdf", title: "WORD to PDF", desc: "Convert Word files to PDF.", category: "Convert to PDF", color: "c-blue", icon: "word", accept: [".docx", ".doc", ".rtf", ".odt"], multiple: true, minFiles: 1, maxFiles: 15, officeKind: "word", selectLabel: "Select WORD files", actionLabel: "Convert to PDF", endpoint: "/api/tools/office-to-pdf" },
     { id: "powerpoint-to-pdf", title: "POWERPOINT to PDF", desc: "Convert .pptx, .ppt & .odp presentations to PDF.", category: "Convert to PDF", color: "c-orange", icon: "ppt", accept: [".pptx", ".ppt", ".odp"], multiple: true, minFiles: 1, maxFiles: 15, officeKind: "powerpoint", selectLabel: "Select POWERPOINT files", actionLabel: "Convert to PDF", endpoint: "/api/tools/office-to-pdf" },
     { id: "excel-to-pdf", title: "EXCEL to PDF", desc: "Convert .xlsx, .xls, .ods & .csv sheets to PDF.", category: "Convert to PDF", color: "c-excel", icon: "excel", accept: [".xlsx", ".xls", ".ods", ".csv"], multiple: true, minFiles: 1, maxFiles: 15, officeKind: "excel", selectLabel: "Select EXCEL files", actionLabel: "Convert to PDF", endpoint: "/api/tools/office-to-pdf" },
     { id: "html-to-pdf", title: "HTML to PDF", desc: "Upload an HTML file or paste sanitized HTML markup.", category: "Convert to PDF", color: "c-amber", icon: "html", accept: [".html", ".htm"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select HTML file", actionLabel: "Convert to PDF", endpoint: "/api/tools/html-to-pdf", allowHtmlPaste: true },
@@ -391,7 +420,7 @@
     { id: "pdf-to-word", title: "PDF to WORD", desc: "Convert PDF paragraphs, headings & tables to .docx.", category: "Convert from PDF", color: "c-blue", icon: "word", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Convert to WORD", endpoint: "/api/tools/pdf-to-word" },
     { id: "pdf-to-powerpoint", title: "PDF to POWERPOINT", desc: "Turn each PDF page into a crisp .pptx slide deck.", category: "Convert from PDF", color: "c-orange", icon: "ppt", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Convert to PPTX", endpoint: "/api/tools/pdf-to-powerpoint" },
     { id: "pdf-to-excel", title: "PDF to EXCEL", desc: "Extract PDF tables straight into an .xlsx workbook.", category: "Convert from PDF", color: "c-excel", icon: "excel", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Convert to EXCEL", endpoint: "/api/tools/pdf-to-excel" },
-    { id: "pdf-to-pdfa", title: "PDF to PDF/A", desc: "Export ISO archival PDF/A-2b via LibreOffice.", category: "Convert from PDF", color: "c-navy", icon: "pdfa", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Convert to PDF/A", endpoint: "/api/tools/pdf-to-pdfa" },
+    { id: "pdf-to-pdfa", title: "PDF to PDF/A", desc: "Export archival PDF/A documents.", category: "Convert from PDF", color: "c-navy", icon: "pdfa", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Convert to PDF/A", endpoint: "/api/tools/pdf-to-pdfa" },
     { id: "pdf-to-text", title: "PDF to Text", desc: "Extract UTF-8 plain text with inline preview & page range.", category: "Convert from PDF", color: "c-navy", icon: "textfile", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Extract Text", endpoint: "/api/tools/pdf-to-text" },
     { id: "extract-images", title: "Extract Images", desc: "Pull unique embedded images (with alpha masks) into a ZIP.", category: "Convert from PDF", color: "c-amber", icon: "extractimg", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Extract Images", endpoint: "/api/tools/extract-images" },
 
@@ -404,12 +433,12 @@
     { id: "resize-pages", title: "Resize Pages", desc: "Scale pages to A3, A4, A5, Letter, Legal or custom size.", category: "Edit PDF", color: "c-violet", icon: "resize", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Resize PDF", endpoint: "/api/tools/resize" },
     { id: "header-footer", title: "Header, Footer & Bates", desc: "Stamp headers, footers, date & Bates numbers across pages.", category: "Edit PDF", color: "c-pink", icon: "headerfooter", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Stamp PDF", endpoint: "/api/tools/header-footer" },
     { id: "edit-pdf", title: "Edit PDF", desc: "Add text notes, boxes & highlights onto any page.", category: "Edit PDF", color: "c-pink", icon: "edit", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Apply edit", endpoint: "/api/tools/edit" },
-    { id: "edit-metadata", title: "Edit Metadata", desc: "Edit or clear Title, Author, Subject & Keywords (Info + XMP).", category: "Edit PDF", color: "c-pink", icon: "metadata", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Save Metadata", endpoint: "/api/tools/metadata", inspectMeta: true },
+    { id: "edit-metadata", title: "Edit Metadata", desc: "Edit or clear Title, Author, Subject & Keywords.", category: "Edit PDF", color: "c-pink", icon: "metadata", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Save Metadata", endpoint: "/api/tools/metadata", inspectMeta: true },
     { id: "pdf-forms", title: "PDF Forms", desc: "Inspect, fill & optionally flatten PDF form fields.", category: "Edit PDF", color: "c-rose", icon: "forms", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF form", actionLabel: "Save filled PDF", endpoint: "/api/tools/forms", inspectForms: true },
 
     // PDF Security
     { id: "unlock-pdf", title: "Unlock PDF", desc: "Remove password encryption with your known password.", category: "PDF Security", color: "c-security", icon: "unlock", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Unlock PDF", endpoint: "/api/tools/unlock" },
-    { id: "protect-pdf", title: "Protect PDF", desc: "Encrypt your PDF with AES-256 password security.", category: "PDF Security", color: "c-security", icon: "protect", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Protect PDF", endpoint: "/api/tools/protect" },
+    { id: "protect-pdf", title: "Protect PDF", desc: "Lock your PDF with a password.", category: "PDF Security", color: "c-security", icon: "protect", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Protect PDF", endpoint: "/api/tools/protect" },
     { id: "sign-pdf", title: "Sign PDF", desc: "Draw or type a signature and stamp it onto your PDF.", category: "PDF Security", color: "c-security", icon: "sign", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Sign PDF", endpoint: "/api/tools/sign" },
     { id: "redact-pdf", title: "Redact PDF", desc: "Permanently erase sensitive text from the PDF file.", category: "PDF Security", color: "c-security", icon: "redact", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Redact permanently", endpoint: "/api/tools/redact" },
     { id: "sanitize-pdf", title: "Sanitize PDF", desc: "Remove JavaScript, attachments, metadata & hidden text.", category: "PDF Security", color: "c-security", icon: "sanitize", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Sanitize PDF", endpoint: "/api/tools/sanitize" },
@@ -460,6 +489,96 @@
     { id: "xlsx-combine", title: "Combine Columns", desc: "Join two columns into one new column.", category: "Compare, Summarise & Export", color: "c-excel", icon: "merge", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
     { id: "xlsx-stats", title: "Column Statistics", desc: "See filled, empty and unique values, plus sum and average for each column.", category: "Compare, Summarise & Export", color: "c-excel", icon: "xlstats", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
     { id: "xlsx-sql", title: "CSV / Excel to SQL", desc: "Turn rows into INSERT statements for MySQL, PostgreSQL or SQLite.", category: "Compare, Summarise & Export", color: "c-excel", icon: "xlsql", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
+
+    // Advanced PDF (17 new real backend tools)
+    { id: "pdf-duplicate-pages", title: "Duplicate Pages", desc: "Duplicate selected pages (or all pages) multiple times.", category: "Advanced PDF", color: "c-red", icon: "organize", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-remove-metadata", title: "Remove PDF Metadata", desc: "Strip hidden author, title & date metadata.", category: "Advanced PDF", color: "c-green", icon: "sanitize", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-remove-annotations", title: "Remove Annotations", desc: "Delete comments, highlights & sticky notes.", category: "Advanced PDF", color: "c-green", icon: "remove", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-remove-attachments", title: "Remove Embedded Files", desc: "Delete embedded attachments from a PDF.", category: "Advanced PDF", color: "c-green", icon: "remove", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-extract-attachments", title: "Extract Attachments", desc: "Download embedded files as a ZIP.", category: "Advanced PDF", color: "c-amber", icon: "extract", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-page-info", title: "PDF Page Info", desc: "View page sizes, rotation, images & links.", category: "Advanced PDF", color: "c-indigo", icon: "xlstats", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-font-inspector", title: "PDF Font Inspector", desc: "List all fonts used in a PDF.", category: "Advanced PDF", color: "c-indigo", icon: "xlsearch", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-extract-bookmarks", title: "Extract Bookmarks", desc: "Export PDF outline as MD, TXT, or JSON.", category: "Advanced PDF", color: "c-indigo", icon: "markdown", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-extract-links", title: "Extract PDF Links", desc: "Export all URLs and internal links.", category: "Advanced PDF", color: "c-indigo", icon: "extract", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-extract-form-fields", title: "Extract Form Fields", desc: "Export form field names and values.", category: "Advanced PDF", color: "c-indigo", icon: "xlgrid", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-to-csv", title: "PDF to CSV", desc: "Extract PDF tables to CSV.", category: "Advanced PDF", color: "c-excel", icon: "excel", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-to-json", title: "PDF to JSON", desc: "Export text, metadata & links as JSON.", category: "Advanced PDF", color: "c-indigo", icon: "codebrace", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-to-svg", title: "PDF to SVG", desc: "Export PDF pages as vector SVGs.", category: "Advanced PDF", color: "c-amber", icon: "image", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-to-html", title: "PDF to HTML", desc: "Convert PDF pages into clean HTML.", category: "Advanced PDF", color: "c-amber", icon: "html", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "txt-to-pdf", title: "Text to PDF", desc: "Convert plain text into a clean PDF.", category: "Advanced PDF", color: "c-red", icon: "pdfa", accept: [".txt", ".md"], multiple: false, docuflowTool: true },
+    { id: "csv-to-pdf", title: "CSV to PDF", desc: "Turn CSV data into formatted PDF tables.", category: "Advanced PDF", color: "c-excel", icon: "excel", accept: [".csv", ".tsv", ".txt"], multiple: false, docuflowTool: true },
+    { id: "json-to-pdf", title: "JSON to PDF", desc: "Format JSON neatly into a PDF.", category: "Advanced PDF", color: "c-indigo", icon: "codebrace", accept: [".json", ".txt"], multiple: false, docuflowTool: true },
+    { id: "pdf-add-pages", title: "Add Blank Pages", desc: "Insert blank pages anywhere in a PDF.", category: "Advanced PDF", color: "c-red", icon: "organize", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-overlay", title: "PDF Page Overlay", desc: "Stamp a letterhead PDF onto another PDF.", category: "Advanced PDF", color: "c-red", icon: "watermark", accept: [".pdf"], multiple: true, docuflowTool: true },
+    { id: "pdf-color-inspector", title: "PDF Color Inspector", desc: "List image colorspaces and hex colors.", category: "Advanced PDF", color: "c-indigo", icon: "palette", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-bookmark-editor", title: "PDF Bookmark Editor", desc: "Add or replace PDF outline bookmarks.", category: "Advanced PDF", color: "c-indigo", icon: "edit", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-diagnostics", title: "PDF Diagnostics", desc: "Check PDF structure, health & empty pages.", category: "Advanced PDF", color: "c-green", icon: "repair", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-accessibility", title: "Accessibility Checker", desc: "Check title, language, tags & text.", category: "Advanced PDF", color: "c-indigo", icon: "xlstats", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "pdf-to-xml", title: "PDF to XML", desc: "Export PDF content as clean XML.", category: "Advanced PDF", color: "c-indigo", icon: "codebrace", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "xml-to-pdf", title: "XML to PDF", desc: "Format XML neatly into a PDF.", category: "Advanced PDF", color: "c-indigo", icon: "codebrace", accept: [".xml", ".txt"], multiple: false, docuflowTool: true },
+    { id: "pdf-permissions", title: "Set PDF Permissions", desc: "Control print, copy, edit & comment rights.", category: "Advanced PDF", color: "c-security", icon: "protect", accept: [".pdf"], multiple: false, docuflowTool: true },
+    { id: "rtf-to-pdf", title: "RTF to PDF", desc: "Convert RTF files to PDF.", category: "Advanced PDF", color: "c-amber", icon: "word", accept: [".rtf"], multiple: false, docuflowTool: true },
+    { id: "pdf-to-rtf", title: "PDF to RTF", desc: "Convert PDF files to editable RTF.", category: "Advanced PDF", color: "c-amber", icon: "word", accept: [".pdf"], multiple: false, docuflowTool: true },
+
+    // Image DPI & Enhance (new Image Studio tools)
+    { id: "img-dpi", title: "Change Image DPI", desc: "Set print DPI for PNG & JPG (72–1200).", category: "Edit & Inspect", color: "c-amber", icon: "resize", accept: [".png", ".jpg", ".jpeg"], multiple: false, clientOnly: true, imageTool: true },
+    { id: "img-enhance", title: "Enhance Image", desc: "Boost contrast, sharpness & vibrance.", category: "Convert & Style", color: "c-pink", icon: "imgfilter", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: false, clientOnly: true, imageTool: true },
+
+    // Word Tools (Office Studio — 17 real backend tools)
+    { id: "word-merge", title: "Merge Word", desc: "Combine multiple Word files into one.", category: "Word Tools", color: "c-blue", icon: "merge", accept: [".docx"], multiple: true, docuflowTool: true },
+    { id: "word-to-txt", title: "Word to TXT", desc: "Extract plain text from Word files.", category: "Word Tools", color: "c-blue", icon: "word", accept: [".docx"], multiple: false, docuflowTool: true },
+    { id: "word-to-md", title: "Word to Markdown", desc: "Convert Word documents to Markdown.", category: "Word Tools", color: "c-blue", icon: "markdown", accept: [".docx"], multiple: false, docuflowTool: true },
+    { id: "word-to-html", title: "Word to HTML", desc: "Convert Word documents to HTML.", category: "Word Tools", color: "c-blue", icon: "html", accept: [".docx"], multiple: false, docuflowTool: true },
+    { id: "word-extract-images", title: "Extract Word Images", desc: "Download images from a Word file.", category: "Word Tools", color: "c-blue", icon: "extractimg", accept: [".docx"], multiple: false, docuflowTool: true },
+    { id: "word-compare", title: "Compare Word Docs", desc: "Find text differences between two files.", category: "Word Tools", color: "c-blue", icon: "compare", accept: [".docx"], multiple: true, docuflowTool: true },
+    { id: "word-strip-format", title: "Remove Formatting", desc: "Export plain, unstyled text as Word.", category: "Word Tools", color: "c-blue", icon: "sanitize", accept: [".docx"], multiple: false, docuflowTool: true },
+    { id: "word-watermark", title: "Add Word Watermark", desc: "Add a text watermark to every page.", category: "Word Tools", color: "c-blue", icon: "watermark", accept: [".docx"], multiple: false, docuflowTool: true },
+    { id: "word-page-numbers", title: "Word Page Numbers", desc: "Add page numbers to the footer.", category: "Word Tools", color: "c-blue", icon: "numbers", accept: [".docx"], multiple: false, docuflowTool: true },
+    { id: "word-remove-blanks", title: "Remove Blank Paragraphs", desc: "Delete empty lines while keeping images.", category: "Word Tools", color: "c-blue", icon: "remove", accept: [".docx"], multiple: false, docuflowTool: true },
+    { id: "word-compress", title: "Compress Word", desc: "Shrink embedded images inside Word files.", category: "Word Tools", color: "c-blue", icon: "compress", accept: [".docx"], multiple: false, docuflowTool: true },
+    { id: "txt-to-word", title: "Text to Word", desc: "Convert plain text into a Word file.", category: "Word Tools", color: "c-blue", icon: "word", accept: [".txt", ".md"], multiple: false, docuflowTool: true },
+    { id: "md-to-word", title: "Markdown to Word", desc: "Convert Markdown into a Word file.", category: "Word Tools", color: "c-blue", icon: "markdown", accept: [".md", ".markdown", ".txt"], multiple: false, docuflowTool: true },
+    { id: "word-split", title: "Split Word", desc: "Split a Word file into smaller parts.", category: "Word Tools", color: "c-blue", icon: "split", accept: [".docx"], multiple: false, docuflowTool: true },
+    { id: "word-template", title: "Word Template Filler", desc: "Fill {{placeholders}} inside a Word template.", category: "Word Tools", color: "c-blue", icon: "edit", accept: [".docx"], multiple: false, docuflowTool: true },
+    { id: "doc-to-docx", title: "DOC to DOCX", desc: "Convert .doc files to .docx.", category: "Word Tools", color: "c-blue", icon: "word", accept: [".doc"], multiple: false, docuflowTool: true },
+    { id: "docx-to-doc", title: "DOCX to DOC", desc: "Convert .docx files to .doc.", category: "Word Tools", color: "c-blue", icon: "word", accept: [".docx"], multiple: false, docuflowTool: true },
+
+    // Extra Excel Server Tools (5 new Excel Studio tools)
+    { id: "xl-formula-viewer", title: "Excel Formula Viewer", desc: "List all formulas in a workbook.", category: "Compare, Summarise & Export", color: "c-excel", icon: "xlsearch", accept: [".xlsx", ".xlsm"], multiple: false, docuflowTool: true },
+    { id: "xl-to-html", title: "Excel to HTML", desc: "Export sheets as clean HTML tables.", category: "Compare, Summarise & Export", color: "c-excel", icon: "html", accept: [".xlsx", ".xlsm"], multiple: false, docuflowTool: true },
+    { id: "xl-merge-sheets", title: "Merge Worksheets", desc: "Combine all sheets into one table.", category: "CSV & Excel", color: "c-excel", icon: "merge", accept: [".xlsx", ".xlsm"], multiple: false, docuflowTool: true },
+    { id: "xl-split-sheets", title: "Split Worksheets", desc: "Save each sheet as a separate file.", category: "CSV & Excel", color: "c-excel", icon: "split", accept: [".xlsx", ".xlsm"], multiple: false, docuflowTool: true },
+    { id: "xl-chart", title: "Excel Chart Generator", desc: "Add a Bar, Line, or Pie chart to Excel.", category: "Compare, Summarise & Export", color: "c-excel", icon: "xlpivot", accept: [".xlsx", ".xlsm"], multiple: false, docuflowTool: true },
+
+    // PowerPoint Tools (Office Studio — 12 real backend tools)
+    { id: "ppt-to-images", title: "PPTX to Images", desc: "Save every slide as PNG or JPG.", category: "PowerPoint Tools", color: "c-orange", icon: "image", accept: [".pptx", ".ppt", ".odp"], multiple: false, docuflowTool: true },
+    { id: "images-to-pptx", title: "Images to PPTX", desc: "Turn images into a slide deck.", category: "PowerPoint Tools", color: "c-orange", icon: "ppt", accept: [".png", ".jpg", ".jpeg", ".webp"], multiple: true, docuflowTool: true },
+    { id: "ppt-extract-text", title: "Extract Slide Text", desc: "Extract slide text and speaker notes.", category: "PowerPoint Tools", color: "c-orange", icon: "extract", accept: [".pptx"], multiple: false, docuflowTool: true },
+    { id: "ppt-extract-images", title: "Extract Slide Images", desc: "Download images from a presentation.", category: "PowerPoint Tools", color: "c-orange", icon: "extractimg", accept: [".pptx"], multiple: false, docuflowTool: true },
+    { id: "ppt-remove-slides", title: "Remove Slides", desc: "Delete selected slides from a deck.", category: "PowerPoint Tools", color: "c-orange", icon: "remove", accept: [".pptx"], multiple: false, docuflowTool: true },
+    { id: "ppt-slide-numbers", title: "Add Slide Numbers", desc: "Number every slide automatically.", category: "PowerPoint Tools", color: "c-orange", icon: "numbers", accept: [".pptx"], multiple: false, docuflowTool: true },
+    { id: "ppt-compress", title: "Compress PPTX", desc: "Shrink images inside a presentation.", category: "PowerPoint Tools", color: "c-orange", icon: "compress", accept: [".pptx"], multiple: false, docuflowTool: true },
+    { id: "ppt-info", title: "PPTX Inspector", desc: "View slide count, titles & notes.", category: "PowerPoint Tools", color: "c-orange", icon: "xlstats", accept: [".pptx"], multiple: false, docuflowTool: true },
+    { id: "txt-to-pptx", title: "Text to Presentation", desc: "Turn outlined text into slides.", category: "PowerPoint Tools", color: "c-orange", icon: "ppt", accept: [".txt", ".md"], multiple: false, docuflowTool: true },
+    { id: "ppt-to-pptx", title: "PPT to PPTX", desc: "Convert .ppt files to .pptx.", category: "PowerPoint Tools", color: "c-orange", icon: "ppt", accept: [".ppt"], multiple: false, docuflowTool: true },
+    { id: "ppt-split", title: "Split Presentation", desc: "Save each slide as its own file.", category: "PowerPoint Tools", color: "c-orange", icon: "split", accept: [".pptx"], multiple: false, docuflowTool: true },
+    { id: "ppt-reorder", title: "Reorder Slides", desc: "Arrange slides in any custom order.", category: "PowerPoint Tools", color: "c-orange", icon: "organize", accept: [".pptx"], multiple: false, docuflowTool: true },
+
+    // Text & Dev Studio (14 client-side tools)
+    { id: "txt-counter", title: "Word & Char Counter", desc: "Count words, chars, lines & read time.", category: "Text & Counters", color: "c-amber", icon: "xlstats", accept: [".txt"], multiple: false, clientOnly: true, textTool: true },
+    { id: "txt-case", title: "Text Case Converter", desc: "Switch between upper, lower, title & code cases.", category: "Text & Counters", color: "c-amber", icon: "edit", accept: [".txt"], multiple: false, clientOnly: true, textTool: true },
+    { id: "txt-dedupe", title: "Duplicate Line Remover", desc: "Remove repeated lines instantly.", category: "Text & Counters", color: "c-amber", icon: "remove", accept: [".txt"], multiple: false, clientOnly: true, textTool: true },
+    { id: "txt-whitespace", title: "Whitespace Remover", desc: "Trim extra spaces and blank lines.", category: "Text & Counters", color: "c-amber", icon: "sanitize", accept: [".txt"], multiple: false, clientOnly: true, textTool: true },
+    { id: "txt-diff", title: "Text Comparison", desc: "Compare two texts line by line.", category: "Text & Counters", color: "c-amber", icon: "compare", accept: [".txt"], multiple: false, clientOnly: true, textTool: true },
+    { id: "txt-json-fmt", title: "JSON Formatter", desc: "Format, validate, sort & minify JSON.", category: "Data & Markup", color: "c-amber", icon: "codebrace", accept: [".json"], multiple: false, clientOnly: true, textTool: true },
+    { id: "txt-xml-fmt", title: "XML Formatter", desc: "Format, validate & minify XML.", category: "Data & Markup", color: "c-amber", icon: "codebrace", accept: [".xml"], multiple: false, clientOnly: true, textTool: true },
+    { id: "txt-json-csv", title: "JSON ↔ CSV", desc: "Convert between JSON and CSV.", category: "Data & Markup", color: "c-amber", icon: "xlgrid", accept: [".json", ".csv"], multiple: false, clientOnly: true, textTool: true },
+    { id: "txt-md-html", title: "Markdown ↔ HTML", desc: "Bidirectional Markdown and safe HTML converter.", category: "Data & Markup", color: "c-amber", icon: "markdown", accept: [".md", ".html"], multiple: false, clientOnly: true, textTool: true },
+    { id: "txt-to-html", title: "Text to HTML", desc: "Escape HTML entities or wrap plain text into paragraphs.", category: "Data & Markup", color: "c-amber", icon: "html", accept: [".txt"], multiple: false, clientOnly: true, textTool: true },
+    { id: "txt-base64", title: "Base64 Encoder / Decoder", desc: "UTF-8 safe Base64 encoding and decoding in browser.", category: "Encoders & Codes", color: "c-amber", icon: "codebrace", accept: [".txt"], multiple: false, clientOnly: true, textTool: true },
+    { id: "txt-url", title: "URL Encoder / Decoder", desc: "Encode or decode URL components and full URLs safely.", category: "Encoders & Codes", color: "c-amber", icon: "codebrace", accept: [".txt"], multiple: false, clientOnly: true, textTool: true },
+    { id: "txt-barcode", title: "Barcode Generator", desc: "Generate scannable barcodes as PNG.", category: "Encoders & Codes", color: "c-amber", icon: "barcode", accept: [".txt"], multiple: false, clientOnly: true, textTool: true },
+    { id: "txt-qr", title: "QR Code Generator", desc: "Generate scannable QR codes as PNG.", category: "Encoders & Codes", color: "c-amber", icon: "qr", accept: [".txt"], multiple: false, clientOnly: true, textTool: true },
   ];
 
   const TOOL_RIGS = {
@@ -549,6 +668,90 @@
     "xlsx-combine":         { type: "stack" },
     "xlsx-stats":           { type: "scan" },
     "xlsx-sql":             { type: "convert", from: "XLS", to: "A2B" },
+    // Advanced PDF
+    "pdf-duplicate-pages":     { type: "stack" },
+    "pdf-remove-metadata":     { type: "redact" },
+    "pdf-remove-annotations":  { type: "eject" },
+    "pdf-remove-attachments":  { type: "eject" },
+    "pdf-extract-attachments": { type: "pluck" },
+    "pdf-page-info":           { type: "scan" },
+    "pdf-font-inspector":      { type: "scan" },
+    "pdf-extract-bookmarks":   { type: "convert", from: "PDF", to: "MD" },
+    "pdf-extract-links":       { type: "pluck" },
+    "pdf-extract-form-fields": { type: "stamp", label: "[✓]" },
+    "pdf-to-csv":              { type: "convert", from: "PDF", to: "XLS" },
+    "pdf-to-json":             { type: "convert", from: "PDF", to: "MD" },
+    "pdf-to-svg":              { type: "convert", from: "PDF", to: "JPG" },
+    "pdf-to-html":             { type: "convert", from: "PDF", to: "HTM" },
+    "txt-to-pdf":              { type: "convert", from: "MD", to: "PDF" },
+    "csv-to-pdf":              { type: "convert", from: "XLS", to: "PDF" },
+    "json-to-pdf":             { type: "convert", from: "MD", to: "PDF" },
+    // Image DPI
+    "img-dpi":                 { type: "stamp", label: "DPI" },
+    // Word Tools
+    "word-merge":              { type: "stack" },
+    "word-to-txt":             { type: "convert", from: "DOC", to: "MD" },
+    "word-to-md":              { type: "convert", from: "DOC", to: "MD" },
+    "word-to-html":            { type: "convert", from: "DOC", to: "HTM" },
+    "word-extract-images":     { type: "pluck" },
+    "word-compare":            { type: "compare" },
+    "word-strip-format":       { type: "redact" },
+    "word-watermark":          { type: "stamp", label: "WM" },
+    "word-page-numbers":       { type: "stamp", label: "01" },
+    "word-remove-blanks":      { type: "eject" },
+    "word-compress":           { type: "press" },
+    "txt-to-word":             { type: "convert", from: "MD", to: "DOC" },
+    "md-to-word":              { type: "convert", from: "MD", to: "DOC" },
+    // PowerPoint Tools
+    "ppt-to-images":           { type: "convert", from: "PPT", to: "JPG" },
+    "images-to-pptx":          { type: "convert", from: "JPG", to: "PPT" },
+    "ppt-extract-text":        { type: "convert", from: "PPT", to: "MD" },
+    "ppt-extract-images":      { type: "pluck" },
+    "ppt-remove-slides":       { type: "eject" },
+    "ppt-slide-numbers":       { type: "stamp", label: "01" },
+    "ppt-compress":            { type: "press" },
+    "ppt-info":                { type: "scan" },
+    "txt-to-pptx":             { type: "convert", from: "MD", to: "PPT" },
+    // Text & Dev Studio
+    "txt-counter":             { type: "scan" },
+    "txt-case":                { type: "stamp", label: "Aa" },
+    "txt-dedupe":              { type: "eject" },
+    "txt-whitespace":          { type: "redact" },
+    "txt-diff":                { type: "compare" },
+    "txt-json-fmt":            { type: "stamp", label: "{}" },
+    "txt-xml-fmt":             { type: "stamp", label: "<>" },
+    "txt-json-csv":            { type: "convert", from: "MD", to: "XLS" },
+    "txt-md-html":             { type: "convert", from: "MD", to: "HTM" },
+    "txt-to-html":             { type: "convert", from: "MD", to: "HTM" },
+    "txt-base64":              { type: "stamp", label: "B64" },
+    "txt-url":                 { type: "stamp", label: "URL" },
+    "txt-barcode":             { type: "scan" },
+    "txt-qr":                  { type: "stamp", label: "QR" },
+    // Extra 24 zero-install real tools
+    "pdf-add-pages":           { type: "stack" },
+    "pdf-overlay":             { type: "stamp", label: "OVL" },
+    "pdf-color-inspector":     { type: "scan" },
+    "pdf-bookmark-editor":     { type: "stamp", label: "TOC" },
+    "pdf-diagnostics":         { type: "repair" },
+    "pdf-accessibility":       { type: "scan" },
+    "pdf-to-xml":              { type: "convert", from: "PDF", to: "MD" },
+    "xml-to-pdf":              { type: "convert", from: "MD", to: "PDF" },
+    "pdf-permissions":         { type: "lock" },
+    "rtf-to-pdf":              { type: "convert", from: "DOC", to: "PDF" },
+    "pdf-to-rtf":              { type: "convert", from: "PDF", to: "DOC" },
+    "img-enhance":             { type: "scan" },
+    "word-split":              { type: "blade" },
+    "word-template":           { type: "stamp", label: "{{}}" },
+    "doc-to-docx":             { type: "convert", from: "DOC", to: "DOC" },
+    "docx-to-doc":             { type: "convert", from: "DOC", to: "DOC" },
+    "xl-formula-viewer":       { type: "scan" },
+    "xl-to-html":              { type: "convert", from: "XLS", to: "HTM" },
+    "xl-merge-sheets":         { type: "stack" },
+    "xl-split-sheets":         { type: "blade" },
+    "xl-chart":                { type: "stamp", label: "CHT" },
+    "ppt-to-pptx":             { type: "convert", from: "PPT", to: "PPT" },
+    "ppt-split":               { type: "blade" },
+    "ppt-reorder":             { type: "shuffle" },
   };
 
   function el(tag, cls, text) {
@@ -816,17 +1019,23 @@
   const toolView = document.getElementById("tool-view");
   const IMAGE_CATEGORIES = ["Image Tools", "Convert & Style", "Combine & Export", "Edit & Inspect"];
   const EXCEL_CATEGORIES = ["CSV & Excel", "Compare, Summarise & Export"];
+  const OFFICE_CATEGORIES = ["Word Tools", "PowerPoint Tools"];
+  const TEXT_CATEGORIES = ["Text & Counters", "Data & Markup", "Encoders & Codes"];
   const SUITE_DEFS = [
     { id: "All", label: "All Tools", categories: CATEGORIES.slice(1) },
-    { id: "PDF", label: "PDF", categories: CATEGORIES.slice(1).filter((c) => !IMAGE_CATEGORIES.includes(c) && !EXCEL_CATEGORIES.includes(c)) },
+    { id: "PDF", label: "PDF", categories: CATEGORIES.slice(1).filter((c) => !IMAGE_CATEGORIES.includes(c) && !EXCEL_CATEGORIES.includes(c) && !OFFICE_CATEGORIES.includes(c) && !TEXT_CATEGORIES.includes(c)) },
     { id: "Image", label: "Image", categories: IMAGE_CATEGORIES },
     { id: "Excel", label: "Excel", categories: EXCEL_CATEGORIES },
+    { id: "Office", label: "Office", categories: OFFICE_CATEGORIES },
+    { id: "Text", label: "Text", categories: TEXT_CATEGORIES },
   ];
   const SUITE_MAP = Object.fromEntries(SUITE_DEFS.map((s) => [s.id, s]));
 
   function getSuiteForCategory(cat) {
     if (IMAGE_CATEGORIES.includes(cat)) return "Image";
     if (EXCEL_CATEGORIES.includes(cat)) return "Excel";
+    if (OFFICE_CATEGORIES.includes(cat)) return "Office";
+    if (TEXT_CATEGORIES.includes(cat)) return "Text";
     return "PDF";
   }
 
@@ -839,9 +1048,13 @@
   const pdfSuiteHero = document.getElementById("pdf-suite-hero");
   const imageSuiteHero = document.getElementById("image-suite-hero");
   const excelSuiteHero = document.getElementById("excel-suite-hero");
+  const officeSuiteHero = document.getElementById("office-suite-hero");
+  const textSuiteHero = document.getElementById("text-suite-hero");
   const pdfHeroRigSlot = document.getElementById("pdf-hero-rig-slot");
   const imageHeroRigSlot = document.getElementById("image-hero-rig-slot");
   const excelHeroRigSlot = document.getElementById("excel-hero-rig-slot");
+  const officeHeroRigSlot = document.getElementById("office-hero-rig-slot");
+  const textHeroRigSlot = document.getElementById("text-hero-rig-slot");
   const howItWorksSection = document.getElementById("how-it-works");
   const faqSection = document.getElementById("faq");
   const toolsEyebrow = document.getElementById("tools-eyebrow");
@@ -929,6 +1142,51 @@
   const xlToolDesc = document.getElementById("xl-tool-desc");
   const xlRigSlot = document.getElementById("xl-rig-slot");
   const excelToolRoot = document.getElementById("excel-tool-root");
+  const stageDocuFlowTool = document.getElementById("stage-docuflow-tool");
+  const dfToolIcon = document.getElementById("df-tool-icon");
+  const dfToolEyebrow = document.getElementById("df-tool-eyebrow");
+  const dfToolTitle = document.getElementById("df-tool-title");
+  const dfToolDesc = document.getElementById("df-tool-desc");
+  const dfRigSlot = document.getElementById("df-rig-slot");
+  const docuflowToolRoot = document.getElementById("docuflow-tool-root");
+  const stageTextTool = document.getElementById("stage-text-tool");
+  const ttToolIcon = document.getElementById("tt-tool-icon");
+  const ttToolEyebrow = document.getElementById("tt-tool-eyebrow");
+  const ttToolTitle = document.getElementById("tt-tool-title");
+  const ttToolDesc = document.getElementById("tt-tool-desc");
+  const ttRigSlot = document.getElementById("tt-rig-slot");
+  const textToolRoot = document.getElementById("text-tool-root");
+
+  let docuflowScriptPromise = null;
+  function loadDocuFlowToolsScript() {
+    if (window.DocPressDocuFlowTools) return Promise.resolve();
+    if (docuflowScriptPromise) return docuflowScriptPromise;
+    docuflowScriptPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "/static/docuflow-tools.js?v=2";
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => { docuflowScriptPromise = null; reject(new Error("Could not load tool engine.")); };
+      document.head.appendChild(s);
+    });
+    return docuflowScriptPromise;
+  }
+
+  let textToolsScriptPromise = null;
+  function loadTextToolsScript() {
+    if (window.DocPressTextTools) return Promise.resolve();
+    if (textToolsScriptPromise) return textToolsScriptPromise;
+    textToolsScriptPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "/static/text-tools.js?v=2";
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => { textToolsScriptPromise = null; reject(new Error("Could not load text tools engine.")); };
+      document.head.appendChild(s);
+    });
+    return textToolsScriptPromise;
+  }
+
   let excelToolsScriptPromise = null;
 
   function loadExcelToolsScript() {
@@ -955,7 +1213,7 @@
     if (imageToolsScriptPromise) return imageToolsScriptPromise;
     imageToolsScriptPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/static/image-tools.js?v=11";
+      s.src = "/static/image-tools.js?v=13";
       s.async = true;
       s.onload = () => resolve();
       s.onerror = () => {
@@ -1118,7 +1376,11 @@
       ? (next === "dark" ? "rgba(76, 141, 255, 0.45)" : "rgba(30, 96, 213, 0.35)")
       : curSuite === "excel"
         ? (next === "dark" ? "rgba(47, 179, 108, 0.45)" : "rgba(22, 124, 70, 0.35)")
-        : (next === "dark" ? "rgba(229, 73, 58, 0.45)" : "rgba(217, 56, 41, 0.35)");
+        : curSuite === "office"
+          ? (next === "dark" ? "rgba(139, 117, 255, 0.45)" : "rgba(91, 63, 217, 0.35)")
+          : curSuite === "text"
+            ? (next === "dark" ? "rgba(245, 158, 11, 0.45)" : "rgba(180, 83, 9, 0.35)")
+            : (next === "dark" ? "rgba(229, 73, 58, 0.45)" : "rgba(217, 56, 41, 0.35)");
     runSquareWave({
       originEl: themeToggle,
       tileColor: oldBg,
@@ -1168,6 +1430,8 @@
     if (stageStarRemover) stageStarRemover.hidden = name !== "star-remover";
     if (stageImageTool) stageImageTool.hidden = name !== "image-tool";
     if (stageExcelTool) stageExcelTool.hidden = name !== "excel-tool";
+    if (stageDocuFlowTool) stageDocuFlowTool.hidden = name !== "docuflow-tool";
+    if (stageTextTool) stageTextTool.hidden = name !== "text-tool";
     if (name === "processing" && activeTool) {
       mountSlot(processingRigSlot, TOOL_RIGS[activeTool.id] || { type: "press" }, "rig-lg", "rig-active");
     } else if (name === "done") {
@@ -1184,18 +1448,19 @@
     const pdfCount = String(TOOLS.filter((t) => getSuiteForCategory(t.category) === "PDF").length);
     const imgCount = String(TOOLS.filter((t) => getSuiteForCategory(t.category) === "Image").length);
     const xlCount = String(TOOLS.filter((t) => getSuiteForCategory(t.category) === "Excel").length);
-    ["nav-count-pdf", "mnav-count-pdf"].forEach((id) => {
+    const offCount = String(TOOLS.filter((t) => getSuiteForCategory(t.category) === "Office").length);
+    const txtCount = String(TOOLS.filter((t) => getSuiteForCategory(t.category) === "Text").length);
+    const pairs = [
+      [["nav-count-pdf", "mnav-count-pdf"], pdfCount],
+      [["nav-count-image", "mnav-count-image"], imgCount],
+      [["nav-count-excel", "mnav-count-excel"], xlCount],
+      [["nav-count-office", "mnav-count-office"], offCount],
+      [["nav-count-text", "mnav-count-text"], txtCount],
+    ];
+    pairs.forEach(([ids, val]) => ids.forEach((id) => {
       const node = document.getElementById(id);
-      if (node) node.textContent = pdfCount;
-    });
-    ["nav-count-image", "mnav-count-image"].forEach((id) => {
-      const node = document.getElementById(id);
-      if (node) node.textContent = imgCount;
-    });
-    ["nav-count-excel", "mnav-count-excel"].forEach((id) => {
-      const node = document.getElementById(id);
-      if (node) node.textContent = xlCount;
-    });
+      if (node) node.textContent = val;
+    }));
   }
 
   function renderCategories() {
@@ -1314,8 +1579,14 @@
         const suiteCount = TOOLS.filter((t) => getSuiteForCategory(t.category) === catSuite).length;
         const banner = el("div", "suite-banner");
         const bannerLeft = el("div", "suite-banner-left");
-        const kickerMod = catSuite === "Image" ? " suite-banner-kicker--image" : catSuite === "Excel" ? " suite-banner-kicker--excel" : "";
-        const kickerTxt = catSuite === "Image" ? "IMAGE SUITE" : catSuite === "Excel" ? "EXCEL STUDIO" : "PDF SUITE";
+        const kickerMod = catSuite === "Image" ? " suite-banner-kicker--image"
+          : catSuite === "Excel" ? " suite-banner-kicker--excel"
+            : catSuite === "Office" ? " suite-banner-kicker--office"
+              : catSuite === "Text" ? " suite-banner-kicker--text" : "";
+        const kickerTxt = catSuite === "Image" ? "IMAGE SUITE"
+          : catSuite === "Excel" ? "EXCEL STUDIO"
+            : catSuite === "Office" ? "OFFICE STUDIO"
+              : catSuite === "Text" ? "TEXT & DEV STUDIO" : "PDF SUITE";
         bannerLeft.appendChild(el("span", `suite-banner-kicker${kickerMod}`, kickerTxt));
         bannerLeft.appendChild(el("span", "suite-banner-count", `${suiteCount} ${suiteCount === 1 ? "tool" : "tools"}`));
         banner.appendChild(bannerLeft);
@@ -1386,15 +1657,9 @@
 
   function updateNavHighlight(routeId) {
     const resolved = (!routeId || routeId === "home") ? "home"
-      : (routeId === "how-it-works" || routeId === "faq" || routeId === "all-tools" || routeId === "pdf" || routeId === "image" || routeId === "excel")
+      : (routeId === "how-it-works" || routeId === "faq" || routeId === "all-tools" || routeId === "pdf" || routeId === "image" || routeId === "excel" || routeId === "office" || routeId === "text")
         ? routeId
-        : (activeTool
-            ? (getSuiteForCategory(activeTool.category) === "Image"
-                ? "image"
-                : getSuiteForCategory(activeTool.category) === "Excel"
-                  ? "excel"
-                  : "pdf")
-            : "pdf");
+        : (activeTool ? getSuiteForCategory(activeTool.category).toLowerCase() : "pdf");
     document.querySelectorAll(".nav-links a, .mobile-nav a").forEach((a) => {
       const target = a.getAttribute("data-nav");
       const active = target === resolved;
@@ -1441,9 +1706,11 @@
   }
 
   function setSuiteTheme(suite) {
-    if (suite === "image") htmlEl.setAttribute("data-suite", "image");
-    else if (suite === "excel") htmlEl.setAttribute("data-suite", "excel");
-    else htmlEl.removeAttribute("data-suite");
+    if (suite === "image" || suite === "excel" || suite === "office" || suite === "text") {
+      htmlEl.setAttribute("data-suite", suite);
+    } else {
+      htmlEl.removeAttribute("data-suite");
+    }
   }
 
   function applyViewMode(mode, shouldScrollTop = false) {
@@ -1452,8 +1719,10 @@
     const isPdf = mode === "pdf";
     const isImage = mode === "image";
     const isExcel = mode === "excel";
+    const isOffice = mode === "office";
+    const isText = mode === "text";
 
-    setSuiteTheme(isImage ? "image" : isExcel ? "excel" : "pdf");
+    setSuiteTheme(isImage ? "image" : isExcel ? "excel" : isOffice ? "office" : isText ? "text" : "pdf");
 
     if (pressHero) pressHero.hidden = !isPress;
     if (howItWorksSection) howItWorksSection.hidden = !isPress;
@@ -1461,6 +1730,8 @@
     if (pdfSuiteHero) pdfSuiteHero.hidden = !isPdf;
     if (imageSuiteHero) imageSuiteHero.hidden = !isImage;
     if (excelSuiteHero) excelSuiteHero.hidden = !isExcel;
+    if (officeSuiteHero) officeSuiteHero.hidden = !isOffice;
+    if (textSuiteHero) textSuiteHero.hidden = !isText;
     homeView.dataset.mode = mode;
 
     if (isPdf && pdfHeroRigSlot && !pdfHeroRigSlot.firstChild) {
@@ -1471,6 +1742,12 @@
     }
     if (isExcel && excelHeroRigSlot && !excelHeroRigSlot.firstChild) {
       mountSlot(excelHeroRigSlot, { type: "convert", from: "XLS", to: "MD" }, "rig-lg", "rig-idle");
+    }
+    if (isOffice && officeHeroRigSlot && !officeHeroRigSlot.firstChild) {
+      mountSlot(officeHeroRigSlot, { type: "convert", from: "DOC", to: "PPT" }, "rig-lg", "rig-idle");
+    }
+    if (isText && textHeroRigSlot && !textHeroRigSlot.firstChild) {
+      mountSlot(textHeroRigSlot, { type: "stamp", label: "QR" }, "rig-lg", "rig-idle");
     }
 
     if (isPdf) {
@@ -1488,11 +1765,21 @@
       if (toolsEyebrow) toolsEyebrow.textContent = "Excel Studio";
       if (toolsHeading) toolsHeading.textContent = "All CSV & Excel tools";
       if (toolSearch) toolSearch.placeholder = "Find an Excel or CSV tool…";
+    } else if (isOffice) {
+      activeSuite = "Office";
+      if (toolsEyebrow) toolsEyebrow.textContent = "Office Studio";
+      if (toolsHeading) toolsHeading.textContent = "All Word & PowerPoint tools";
+      if (toolSearch) toolSearch.placeholder = "Find a Word or PPTX tool…";
+    } else if (isText) {
+      activeSuite = "Text";
+      if (toolsEyebrow) toolsEyebrow.textContent = "Text & Dev Studio";
+      if (toolsHeading) toolsHeading.textContent = "All text & code tools";
+      if (toolSearch) toolSearch.placeholder = "Find a text, JSON, QR or barcode tool…";
     } else {
       activeSuite = "All";
-      if (toolsEyebrow) toolsEyebrow.textContent = "Back Room";
-      if (toolsHeading) toolsHeading.textContent = "All tools on this bench";
-      if (toolSearch) toolSearch.placeholder = "Find a PDF, image, or Excel tool…";
+      if (toolsEyebrow) toolsEyebrow.textContent = "Tools";
+      if (toolsHeading) toolsHeading.textContent = "All tools";
+      if (toolSearch) toolSearch.placeholder = "Search 151 tools…";
     }
 
     activeCategory = "All";
@@ -1508,7 +1795,7 @@
     homeView.hidden = false;
     toolView.hidden = true;
     applyViewMode(mode, true);
-    updateNavHighlight(mode === "pdf" ? "pdf" : mode === "image" ? "image" : mode === "excel" ? "excel" : "home");
+    updateNavHighlight(["pdf", "image", "excel", "office", "text"].includes(mode) ? mode : "home");
   }
 
   function openTool(toolId) {
@@ -1522,11 +1809,18 @@
     homeView.hidden = true;
     toolView.hidden = false;
     const toolSuite = getSuiteForCategory(tool.category);
-    const suiteKey = toolSuite === "Image" ? "image" : toolSuite === "Excel" ? "excel" : "pdf";
+    const suiteKey = toolSuite.toLowerCase();
     setSuiteTheme(suiteKey);
+    const backLabels = {
+      image: "Back to Image Studio",
+      excel: "Back to Excel Studio",
+      office: "Back to Office Studio",
+      text: "Back to Text Studio",
+      pdf: "Back to PDF Suite",
+    };
     document.querySelectorAll("#tool-view .back-link").forEach((link) => {
       link.href = `#${suiteKey}`;
-      link.textContent = suiteKey === "image" ? "Back to Image Studio" : suiteKey === "excel" ? "Back to Excel Studio" : "Back to PDF Suite";
+      link.textContent = backLabels[suiteKey] || "Back to PDF Suite";
     });
     updateNavHighlight(tool.id);
 
@@ -1555,13 +1849,49 @@
       return;
     }
 
+    if (tool.clientOnly && tool.textTool) {
+      if (ttToolIcon) {
+        ttToolIcon.className = `tool-badge-lg ${tool.color}`;
+        ttToolIcon.textContent = "";
+        ttToolIcon.appendChild(iconSvg(ICONS[tool.icon] || ICONS.codebrace, 36));
+      }
+      if (ttToolEyebrow) ttToolEyebrow.textContent = tool.category.toUpperCase();
+      if (ttToolTitle) ttToolTitle.textContent = tool.title;
+      if (ttToolDesc) ttToolDesc.textContent = tool.desc;
+      mountSlot(ttRigSlot, TOOL_RIGS[tool.id] || { type: "scan" }, "rig-md", "rig-idle");
+      showStage("text-tool");
+      window.scrollTo(0, 0);
+      loadTextToolsScript()
+        .then(() => { if (window.DocPressTextTools && textToolRoot) window.DocPressTextTools.mount(tool.id, textToolRoot); })
+        .catch(() => { if (textToolRoot) textToolRoot.textContent = "Failed to load text tools engine."; });
+      return;
+    }
+
+    if (tool.docuflowTool) {
+      if (dfToolIcon) {
+        dfToolIcon.className = `tool-badge-lg ${tool.color}`;
+        dfToolIcon.textContent = "";
+        dfToolIcon.appendChild(iconSvg(ICONS[tool.icon] || ICONS.word, 36));
+      }
+      if (dfToolEyebrow) dfToolEyebrow.textContent = tool.category.toUpperCase();
+      if (dfToolTitle) dfToolTitle.textContent = tool.title;
+      if (dfToolDesc) dfToolDesc.textContent = tool.desc;
+      mountSlot(dfRigSlot, TOOL_RIGS[tool.id] || { type: "press" }, "rig-md", "rig-idle");
+      showStage("docuflow-tool");
+      window.scrollTo(0, 0);
+      loadDocuFlowToolsScript()
+        .then(() => { if (window.DocPressDocuFlowTools && docuflowToolRoot) window.DocPressDocuFlowTools.mount(tool.id, docuflowToolRoot); })
+        .catch(() => { if (docuflowToolRoot) docuflowToolRoot.textContent = "Failed to load tool engine."; });
+      return;
+    }
+
     if (tool.clientOnly && tool.excelTool) {
       if (xlToolIcon) {
         xlToolIcon.className = `tool-badge-lg ${tool.color}`;
         xlToolIcon.textContent = "";
         xlToolIcon.appendChild(iconSvg(ICONS[tool.icon] || ICONS.xlgrid, 36));
       }
-      if (xlToolEyebrow) xlToolEyebrow.textContent = `${tool.category.toUpperCase()} · BROWSER ENGINE`;
+      if (xlToolEyebrow) xlToolEyebrow.textContent = tool.category.toUpperCase();
       if (xlToolTitle) xlToolTitle.textContent = tool.title;
       if (xlToolDesc) xlToolDesc.textContent = tool.desc;
       mountSlot(xlRigSlot, TOOL_RIGS[tool.id] || { type: "scan" }, "rig-md", "rig-idle");
@@ -1587,7 +1917,7 @@
         itToolIcon.textContent = "";
         itToolIcon.appendChild(iconSvg(ICONS[tool.icon] || ICONS.image, 36));
       }
-      if (itToolEyebrow) itToolEyebrow.textContent = `${tool.category.toUpperCase()} · BROWSER ENGINE`;
+      if (itToolEyebrow) itToolEyebrow.textContent = tool.category.toUpperCase();
       if (itToolTitle) itToolTitle.textContent = tool.title;
       if (itToolDesc) itToolDesc.textContent = tool.desc;
       mountSlot(itRigSlot, TOOL_RIGS[tool.id] || { type: "press" }, "rig-md", "rig-idle");
@@ -2179,7 +2509,7 @@
       return;
     }
     if (id === "word-to-pdf" || id === "excel-to-pdf" || id === "powerpoint-to-pdf" || id === "html-to-pdf") {
-      sidebarSubtitle.textContent = "Converted via isolated LibreOffice.";
+      sidebarSubtitle.textContent = "Converted cleanly to PDF.";
       optionsContainer.appendChild(makeNote(selectedFiles.length === 1 ? "Downloads directly as a PDF." : `${selectedFiles.length} files converted and zipped.`));
       return;
     }
@@ -2190,7 +2520,7 @@
     }
     if (id === "repair-pdf") {
       sidebarSubtitle.textContent = "Recover xref tables & streams.";
-      optionsContainer.appendChild(makeNote("PyMuPDF cleans and rebuilds damaged PDF structures automatically."));
+      optionsContainer.appendChild(makeNote("Cleans and rebuilds damaged PDF structures automatically."));
       return;
     }
     if (id === "pdf-to-word") {
@@ -2205,7 +2535,7 @@
     }
     if (id === "pdf-to-pdfa") {
       sidebarSubtitle.textContent = "Archival ISO PDF/A-2b format.";
-      optionsContainer.appendChild(makeNote("Re-exports via LibreOffice with tagged archival metadata."));
+      optionsContainer.appendChild(makeNote("Re-exports as archival PDF/A with clean metadata."));
       return;
     }
     if (id === "pdf-to-markdown") {
@@ -2320,7 +2650,7 @@
         optionsContainer.appendChild(lbl);
       }
     } else if (id === "protect-pdf") {
-      sidebarSubtitle.textContent = "AES-256 encryption.";
+      sidebarSubtitle.textContent = "Password-protected encryption.";
       optionsContainer.appendChild(makeGroup("Password", makeTextInput(toolOptions.password, "Enter password", (v) => { toolOptions.password = v; }, "password")));
       optionsContainer.appendChild(makeGroup("Confirm password", makeTextInput(toolOptions.confirm_password, "Repeat password", (v) => { toolOptions.confirm_password = v; }, "password")));
     } else if (id === "unlock-pdf") {
@@ -2725,25 +3055,29 @@
       }
     };
     const rawHash = window.location.hash || "";
-    if (rawHash === "#pdf" || rawHash === "#image" || rawHash === "#excel") {
-      const targetMode = rawHash === "#image" ? "image" : rawHash === "#excel" ? "excel" : "pdf";
+    if (rawHash === "#pdf" || rawHash === "#image" || rawHash === "#excel" || rawHash === "#office" || rawHash === "#text") {
+      const targetMode = rawHash.slice(1);
       if (!isInitial && prevSuite !== targetMode) {
         const originEl = document.querySelector(`.nav-links a[data-nav="${targetMode}"]`) || document.querySelector(".nav-links");
         const isDark = htmlEl.getAttribute("data-theme") === "dark";
-        const waveColor = targetMode === "image"
-          ? (isDark ? "rgba(76, 141, 255, 0.5)" : "rgba(30, 96, 213, 0.34)")
-          : targetMode === "excel"
-            ? (isDark ? "rgba(47, 179, 108, 0.5)" : "rgba(22, 124, 70, 0.34)")
-            : (isDark ? "rgba(229, 73, 58, 0.5)" : "rgba(217, 56, 41, 0.34)");
-        const edgeColor = targetMode === "image"
-          ? (isDark ? "#4c8dff" : "#1e60d5")
-          : targetMode === "excel"
-            ? (isDark ? "#2fb36c" : "#167c46")
-            : (isDark ? "#e5493a" : "#d93829");
+        const waveColors = {
+          image: isDark ? "rgba(76, 141, 255, 0.5)" : "rgba(30, 96, 213, 0.34)",
+          excel: isDark ? "rgba(47, 179, 108, 0.5)" : "rgba(22, 124, 70, 0.34)",
+          office: isDark ? "rgba(139, 117, 255, 0.5)" : "rgba(91, 63, 217, 0.34)",
+          text: isDark ? "rgba(245, 158, 11, 0.5)" : "rgba(180, 83, 9, 0.34)",
+          pdf: isDark ? "rgba(229, 73, 58, 0.5)" : "rgba(217, 56, 41, 0.34)",
+        };
+        const edgeColors = {
+          image: isDark ? "#4c8dff" : "#1e60d5",
+          excel: isDark ? "#2fb36c" : "#167c46",
+          office: isDark ? "#8b75ff" : "#5b3fd9",
+          text: isDark ? "#f59e0b" : "#b45309",
+          pdf: isDark ? "#e5493a" : "#d93829",
+        };
         runSquareWave({
           originEl,
-          tileColor: waveColor,
-          edgeColor,
+          tileColor: waveColors[targetMode],
+          edgeColor: edgeColors[targetMode],
           isSuite: true,
           onSwap: () => openHome(targetMode),
           spread: 340,
@@ -2832,7 +3166,7 @@
   searchResetBtn.addEventListener("click", () => {
     toolSearch.value = "";
     searchQuery = "";
-    activeSuite = activeMode === "image" ? "Image" : activeMode === "excel" ? "Excel" : activeMode === "pdf" ? "PDF" : "All";
+    activeSuite = { image: "Image", excel: "Excel", office: "Office", text: "Text", pdf: "PDF" }[activeMode] || "All";
     activeCategory = "All";
     searchClear.hidden = true;
     renderCategories();

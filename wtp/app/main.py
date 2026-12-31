@@ -63,6 +63,7 @@ from app.extra_tools import (
     sanitize_pdf,
 )
 from app.url_import import fetch_remote_file
+from app.docuflow_router import create_docuflow_router
 from app.converter import ConversionError, convert_to_pdf, find_soffice
 from app.pdf_tools import (
     add_page_numbers,
@@ -151,6 +152,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         redoc_url=None,
     )
     app.state.settings = cfg
+    app.state.semaphore = semaphore
+    app.include_router(create_docuflow_router())
 
     @app.middleware("http")
     async def add_security_headers(request: Request, call_next):
