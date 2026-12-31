@@ -1327,6 +1327,7 @@
       const section = document.createElement("section");
       const isCollapsed = !q && collapsedCategories.has(cat);
       section.className = `tool-section${isCollapsed ? " is-collapsed" : ""}`;
+      section.dataset.suite = catSuite.toLowerCase();
 
       const headerBtn = document.createElement("button");
       headerBtn.type = "button";

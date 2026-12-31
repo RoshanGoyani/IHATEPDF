@@ -51,27 +51,29 @@
   --accent-tint: #311d1a;
 }
 
-/* Image Studio Suite — crisp cobalt blue accent theme */
+/* Image Studio Suite — crisp cobalt blue accent theme (works on <html> and per-section!) */
 [data-suite="image"] {
   --accent: #1e60d5;
   --accent-hover: #154aad;
   --accent-tint: #e3ecfc;
 }
 
-[data-theme="dark"][data-suite="image"] {
+[data-theme="dark"][data-suite="image"],
+[data-theme="dark"] [data-suite="image"] {
   --accent: #4c8dff;
   --accent-hover: #6aa1ff;
   --accent-tint: #162338;
 }
 
-/* Excel Studio Suite — crisp ledger green accent theme */
+/* Excel Studio Suite — crisp ledger green accent theme (works on <html> and per-section!) */
 [data-suite="excel"] {
   --accent: #167c46;
   --accent-hover: #0f5c33;
   --accent-tint: #e2f3ea;
 }
 
-[data-theme="dark"][data-suite="excel"] {
+[data-theme="dark"][data-suite="excel"],
+[data-theme="dark"] [data-suite="excel"] {
   --accent: #2fb36c;
   --accent-hover: #47c984;
   --accent-tint: #13291e;
