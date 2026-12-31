@@ -790,17 +790,19 @@ code {
   left: 50%;
   transform: translateX(-50%);
   width: 12px;
-  height: 16px;
+  height: 12px;
   background: var(--ink);
   transform-origin: top center;
+  z-index: 4;
 }
 
 .stack-clamp {
   position: absolute;
-  top: 13px;
-  left: 34px;
-  right: 34px;
+  top: 10px;
+  left: 32px;
+  right: 32px;
   height: 8px;
+  z-index: 5;
 }
 
 .rig-active .stack-sheet-l,
@@ -851,12 +853,12 @@ code {
 }
 @keyframes stack-clamp-down {
   0%, 34%   { transform: translateY(0); }
-  52%, 68%  { transform: translateY(15px); }
+  52%, 68%  { transform: translateY(8px); }
   88%, 100% { transform: translateY(0); }
 }
 @keyframes stack-beam-down {
   0%, 34%   { transform: translateX(-50%) scaleY(1); }
-  52%, 68%  { transform: translateX(-50%) scaleY(1.95); }
+  52%, 68%  { transform: translateX(-50%) scaleY(1.65); }
   88%, 100% { transform: translateX(-50%) scaleY(1); }
 }
 
