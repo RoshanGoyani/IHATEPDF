@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocPress — Press PDFs smaller</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#/" class="brand" id="brand-home" aria-label="DocPress home">
+        <span class="brand-mark" aria-hidden="true">DP</span>
+        <span class="brand-word">Doc<span class="brand-accent">Press</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#/" data-nav="home">Press</a>
+        <a href="#how-it-works" data-nav="how-it-works">Process</a>
+        <a href="#faq" data-nav="faq">Notes</a>
+        <a href="#all-tools" data-nav="all-tools">Tools</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle dark mode" aria-pressed="false"
+          title="Toggle light / dark paper">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+            </path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="mobile-menu-toggle" type="button" class="icon-btn mobile-menu-btn"
+          aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="icon-menu" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#/" data-nav="home">Press</a>
+      <a href="#how-it-works" data-nav="how-it-works">Process</a>
+      <a href="#faq" data-nav="faq">Notes</a>
+      <a href="#all-tools" data-nav="all-tools">Tools</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- HOME VIEW -->
+    <section id="home-view" class="home-view">
+      <!-- Asymmetric Workshop Hero -->
+      <div class="workshop-hero">
+        <div class="container hero-split">
+          <div class="hero-copy">
+            <p class="hero-kicker">Bench No. 01 — Lossless PDF Press</p>
+            <h1 class="hero-title">Press your files smaller.</h1>
+            <p class="hero-sub">
+              Drop a PDF into the tray. We tighten the internal streams, drop duplicate objects, and hand back a printed
+              receipt with the bytes saved.
+            </p>
+
+            <dl class="hero-specs">
+              <div>
+                <dt>Format</dt>
+                <dd>PDF</dd>
+              </div>
+              <div>
+                <dt>Method</dt>
+                <dd>Lossless</dd>
+              </div>
+              <div>
+                <dt>Retention</dt>
+                <dd>Deleted after download</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right column: Paper Tray + Press -->
+          <div id="qc-card" class="qc-card" data-state="empty">
+            <input id="qc-file-input" type="file" accept=".pdf,application/pdf" multiple hidden>
+
+            <div class="tray-frame">
+              <div class="tray-label-row">
+                <span class="tray-tag">INPUT TRAY</span>
+                <span id="qc-max-size-pill" class="meta-pill">Max 25 MB / file</span>
+              </div>
+
+              <div id="qc-dropzone" class="qc-dropzone" role="button" tabindex="0"
+                aria-label="Upload PDF files to compress. Click or press Enter to browse, or drag and drop files here.">
+                <div class="tray-corner tc-tl" aria-hidden="true"></div>
+                <div class="tray-corner tc-tr" aria-hidden="true"></div>
+                <div class="tray-corner tc-bl" aria-hidden="true"></div>
+                <div class="tray-corner tc-br" aria-hidden="true"></div>
+
+                <!-- Signature Press Graphic (animates continuously, faster on hover/drag/compress) -->
+                <div class="press-rig rig-slot rig-idle" data-rig="press" aria-hidden="true">
+                  <div class="press-beam"></div>
+                  <div class="press-plate"></div>
+                  <div class="press-sheet">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="press-bed"></div>
+                </div>
+
+                <h2 class="qc-drop-title">Lay a PDF in the tray</h2>
+                <p class="qc-drop-sub">Drag a file here, or pick one from disk.</p>
+                <div class="qc-drop-actions">
+                  <button id="qc-browse-btn" type="button" class="btn-primary-green">
+                    Choose PDF
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Error banner -->
+            <div id="qc-error" class="qc-error" role="alert" hidden>
+              <span class="error-stamp" aria-hidden="true">ERR</span>
+              <span id="qc-error-text"></span>
+              <button id="qc-error-dismiss" type="button" class="qc-error-close" aria-label="Dismiss error">×</button>
+            </div>
+
+            <!-- Compression mode selector (exact backend strip_metadata field) -->
+            <div class="qc-options" role="radiogroup" aria-label="Compression setting">
+              <div class="qc-options-head">
+                <span class="qc-options-label">Document Info (Metadata)</span>
+                <span class="qc-options-pill">Same image &amp; text quality</span>
+              </div>
+              <p class="qc-options-sub">
+                Both options shrink your PDF losslessly without lowering quality. Choose whether to keep or remove hidden file details.
+              </p>
+              <div class="qc-level-grid">
+                <label class="level-option">
+                  <input type="radio" name="qc-compression-mode" value="false" checked>
+                  <span class="level-option-body">
+                    <span class="level-option-head">
+                      <span class="level-option-title">Keep metadata</span>
+                      <span class="level-radio-dot" aria-hidden="true"></span>
+                    </span>
+                    <span class="level-option-desc">Keeps hidden details like author, title, keywords, and creation date.</span>
+                    <span class="level-option-use">Best for: work files, ebooks &amp; archives</span>
+                  </span>
+                </label>
+
+                <label class="level-option">
+                  <input type="radio" name="qc-compression-mode" value="true">
+                  <span class="level-option-body">
+                    <span class="level-option-head">
+                      <span class="level-option-title">Strip metadata</span>
+                      <span class="level-radio-dot" aria-hidden="true"></span>
+                    </span>
+                    <span class="level-option-desc">Removes hidden details (author, creator, dates) for extra privacy and a slightly smaller file.</span>
+                    <span class="level-option-use">Best for: sharing publicly or emailing</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Printed Receipt Output List -->
+            <div id="qc-files-wrap" class="qc-files-wrap" hidden>
+              <div class="receipt-head">
+                <div class="receipt-brand-line">
+                  <span class="receipt-title">JOB RECEIPT</span>
+                  <span id="qc-files-summary" class="qc-files-summary"></span>
+                </div>
+                <div class="qc-files-head-actions">
+                  <button id="qc-add-more-btn" type="button" class="btn-ghost-sm">+ Add PDF</button>
+                  <button id="qc-clear-all-btn" type="button" class="btn-ghost-sm">Clear</button>
+                </div>
+              </div>
+              <div class="receipt-cols" aria-hidden="true">
+                <span>File</span>
+                <span>Old / New / Saved</span>
+              </div>
+              <div id="qc-file-list" class="qc-file-list" aria-live="polite"></div>
+              <div class="receipt-foot" aria-hidden="true">
+                <span>LOCAL RUN — FILES REMOVED AFTER DOWNLOAD</span>
+              </div>
+            </div>
+
+            <!-- Inline preview -->
+            <div id="qc-preview-wrap" class="preview-box qc-preview-box" hidden>
+              <div class="qc-preview-head">
+                <span id="qc-preview-title">Proof Preview</span>
+                <button id="qc-preview-close" type="button" class="btn-ghost-sm">Close</button>
+              </div>
+              <iframe id="qc-preview-frame" title="Compressed PDF preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How it works (horizontal ledger, not three identical cards) -->
+      <section id="how-it-works" class="band band-rule">
+        <div class="container">
+          <div class="ledger-layout">
+            <div class="ledger-intro">
+              <p class="eyebrow">Workshop Process</p>
+              <h2>Three passes from upload to receipt.</h2>
+              <p>No accounts, no cloud queue. Every PDF runs through this server and leaves once downloaded.</p>
+            </div>
+            <ol class="ledger-steps">
+              <li>
+                <span class="ledger-num">01</span>
+                <div class="ledger-step-body">
+                  <div class="ledger-copy">
+                    <h3>Drop into the tray</h3>
+                    <p>Upload a valid PDF file. The server checks the file header and size limit before starting.</p>
+                  </div>
+                  <div class="ledger-rig" data-rig="pluck" aria-hidden="true"></div>
+                </div>
+              </li>
+              <li>
+                <span class="ledger-num">02</span>
+                <div class="ledger-step-body">
+                  <div class="ledger-copy">
+                    <h3>Press the streams</h3>
+                    <p>Content streams are recompressed and duplicate objects are merged without altering images or text.
+                    </p>
+                  </div>
+                  <div class="ledger-rig" data-rig="press" aria-hidden="true"></div>
+                </div>
+              </li>
+              <li>
+                <span class="ledger-num">03</span>
+                <div class="ledger-step-body">
+                  <div class="ledger-copy">
+                    <h3>Take the receipt</h3>
+                    <p>Compare the original and pressed sizes, download your PDF, and the temporary copy is deleted.</p>
+                  </div>
+                  <div class="ledger-rig" data-rig="stamp" aria-hidden="true"></div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="band band-rule">
+        <div class="container faq-layout">
+          <div class="faq-side">
+            <p class="eyebrow">Bench Notes</p>
+            <h2>Short answers.</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Does this change image or text quality?</summary>
+              <p>No. The backend runs lossless compression only: it recompresses PDF content streams and removes
+                duplicate or orphaned objects.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What is metadata, and what does “Strip metadata” remove?</summary>
+              <p>Metadata is hidden background info stored inside a PDF—such as author name, document title, subject,
+                keywords, creator app, and creation date. Choosing <strong>Strip metadata</strong> removes those hidden
+                details for privacy and a slightly smaller file without changing any visible text or images.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Why was my PDF barely smaller?</summary>
+              <p>PDFs that are already tightly compressed or mostly contain JPEG photos leave little room for lossless
+                stream reduction.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What is the size limit?</summary>
+              <p>Up to <span id="faq-max-mb">25</span> MB per PDF file, set on the server with
+                <code>MAX_UPLOAD_MB</code>.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How long are files kept?</summary>
+              <p>Each job runs in its own temporary folder and is deleted immediately after the download finishes or
+                fails.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- All Tools Directory (keeps every existing tool & JS hook working) -->
+      <section id="all-tools" class="band band-rule">
+        <div class="container">
+          <div class="tools-head">
+            <div>
+              <p class="eyebrow">Back Room</p>
+              <h2>Other tools on this bench</h2>
+            </div>
+            <div class="search-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="tool-search" type="search" class="search-input" placeholder="Find a tool…" autocomplete="off"
+                aria-label="Search PDF tools">
+              <button id="search-clear" type="button" class="search-clear" hidden aria-label="Clear search">×</button>
+            </div>
+          </div>
+
+          <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Filter tools by category"></div>
+
+          <div id="tool-sections" class="tool-sections"></div>
+          <div id="search-empty" class="search-empty" hidden>
+            <p>No tools match "<strong id="search-empty-term"></strong>".</p>
+            <button id="search-reset-btn" type="button" class="btn btn-outline-sm">Show all tools</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- TOOL WORKSPACE VIEW (preserves every ID & class used by app.js) -->
+    <section id="tool-view" class="tool-view" hidden>
+      <input id="tool-file-input" type="file" hidden>
+
+      <!-- Sub-stage 1: Centered selector -->
+      <div id="stage-select" class="stage-select">
+        <div class="stage-top-nav">
+          <a href="#/" class="back-link">Back to press</a>
+        </div>
+
+        <div class="select-card">
+          <div id="select-icon" class="tool-badge-lg" aria-hidden="true"></div>
+          <h1 id="select-title" class="stage-title">Compress PDF</h1>
+          <p id="select-desc" class="stage-desc"></p>
+
+          <div id="html-mode-tabs" class="html-mode-tabs" hidden>
+            <button id="html-tab-upload" type="button" class="mode-tab active">Upload HTML file</button>
+            <button id="html-tab-paste" type="button" class="mode-tab">Paste HTML</button>
+          </div>
+
+          <div id="select-dropzone" class="select-drop-box">
+            <div id="select-rig-slot" class="select-rig-slot" aria-hidden="true"></div>
+            <button id="select-files-btn" type="button" class="btn-hero-red">Choose files</button>
+            <p class="select-hint">or drop files into the tray</p>
+            <div id="select-formats" class="select-formats"></div>
+          </div>
+
+          <div id="html-paste-box" class="html-paste-box" hidden>
+            <label for="html-paste-input" class="opt-label">HTML markup</label>
+            <textarea id="html-paste-input" class="opt-textarea" rows="8"
+              placeholder="<h1>Hello PDF</h1>&#10;<p>Paste your HTML here…</p>"></textarea>
+            <button id="html-convert-btn" type="button" class="btn-action-red">Convert pasted HTML to PDF</button>
+          </div>
+
+          <div id="select-error" class="inline-error" hidden role="alert"></div>
+        </div>
+      </div>
+
+      <!-- Sub-stage 2: Split workspace -->
+      <div id="stage-workspace" class="stage-workspace" hidden>
+        <div id="workspace-main" class="workspace-main">
+          <div class="workspace-bar">
+            <div class="workspace-bar-left">
+              <a href="#/" class="back-link">Back to press</a>
+              <span class="workspace-bar-sep" aria-hidden="true">/</span>
+              <span id="workspace-bench-label" class="workspace-bench-label">Bench Tray</span>
+            </div>
+            <div class="workspace-bar-right">
+              <span id="file-count-badge" class="count-badge">0 files</span>
+              <button id="add-more-btn" type="button" class="btn btn-outline-sm" hidden>+ Add files</button>
+            </div>
+          </div>
+
+          <div id="workspace-error" class="inline-error" hidden role="alert"></div>
+          <div id="file-grid" class="file-grid"></div>
+          <p id="workspace-drop-hint" class="workspace-drop-hint">Drop another file anywhere on the bench to replace or add.</p>
+        </div>
+
+        <aside class="workspace-sidebar" aria-label="Tool options">
+          <div class="sidebar-head">
+            <div class="sidebar-head-row">
+              <div id="sidebar-tool-badge" class="sidebar-tool-badge" aria-hidden="true"></div>
+              <div class="sidebar-head-copy">
+                <span id="sidebar-bench-tag" class="sidebar-bench-tag">Workshop Bench</span>
+                <h2 id="sidebar-title">Options</h2>
+              </div>
+            </div>
+            <p id="sidebar-subtitle" class="sidebar-sub"></p>
+          </div>
+          <div class="sidebar-rig-wrap">
+            <div id="sidebar-rig-slot" class="sidebar-rig-slot" aria-hidden="true"></div>
+          </div>
+          <div id="options-container" class="sidebar-options"></div>
+          <div class="sidebar-foot">
+            <span id="sidebar-status-line" class="sidebar-status-line">Ready to run</span>
+            <button id="process-btn" type="button" class="btn-action-red">
+              <span id="process-btn-label">Run job</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Sub-stage 3: Processing (per-tool workshop rig animation) -->
+      <div id="stage-processing" class="stage-centered" hidden aria-live="polite">
+        <div class="processing-card">
+          <div id="processing-rig-slot" class="processing-rig-slot" aria-hidden="true"></div>
+          <div class="spinner-lg" aria-hidden="true" hidden></div>
+          <h2 id="processing-title">Pressing your file…</h2>
+          <p id="processing-sub" class="muted">Running the job on this server.</p>
+          <div class="progress-track">
+            <div class="progress-bar"></div>
+          </div>
+          <span id="processing-timer" class="timer-chip tabular">0s</span>
+        </div>
+      </div>
+
+      <!-- Sub-stage 4: Done / Printed Receipt -->
+      <div id="stage-done" class="stage-centered" hidden aria-live="polite">
+        <div class="done-card">
+          <div id="done-rig-slot" class="done-rig-slot" aria-hidden="true"></div>
+          <p class="eyebrow">JOB COMPLETE</p>
+          <h1 id="done-title" class="done-heading">Ready for pickup.</h1>
+          <p id="done-filename" class="done-filename"></p>
+          <div id="done-chips" class="done-chips"></div>
+
+          <div id="done-actions" class="done-actions">
+            <a id="done-download-btn" class="btn-download-red" download="output.pdf">
+              <span id="done-download-label">Download PDF</span>
+            </a>
+            <button id="done-preview-btn" type="button" class="btn btn-secondary-lg" hidden>
+              Preview
+            </button>
+          </div>
+
+          <div id="done-report" class="done-report" hidden></div>
+
+          <div id="done-preview-wrap" class="preview-box" hidden>
+            <iframe id="done-preview-frame" title="PDF Preview"></iframe>
+          </div>
+
+          <div id="done-text-wrap" class="text-preview-box" hidden>
+            <pre id="done-text-pre"></pre>
+          </div>
+
+          <div class="done-links">
+            <button id="done-again-btn" type="button" class="done-nav-btn done-nav-again">Run another file</button>
+            <a href="#/" class="done-nav-btn done-nav-back">Back to press</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>

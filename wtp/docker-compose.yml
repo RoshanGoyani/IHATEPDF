@@ -1,0 +1,23 @@
+services:
+  converter:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MAX_UPLOAD_MB: "25"
+      MAX_UNCOMPRESSED_MB: "150"
+      CONVERSION_TIMEOUT_SECONDS: "60"
+      MAX_CONCURRENT_CONVERSIONS: "2"
+      QUEUE_WAIT_TIMEOUT_SECONDS: "10"
+      CONVERTER_TEMP_DIR: "/tmp/wtp"
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 256
+    mem_limit: 2g
+    cpus: "2.0"
+    restart: unless-stopped

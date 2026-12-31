@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: docpress
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: MAX_UPLOAD_MB
+        value: "10"
+      - key: MAX_UNCOMPRESSED_MB
+        value: "100"
+      - key: CONVERSION_TIMEOUT_SECONDS
+        value: "90"
+      - key: MAX_CONCURRENT_CONVERSIONS
+        value: "1"
+      - key: QUEUE_WAIT_TIMEOUT_SECONDS
+        value: "15"
+      - key: CONVERTER_TEMP_DIR
+        value: /tmp/wtp
