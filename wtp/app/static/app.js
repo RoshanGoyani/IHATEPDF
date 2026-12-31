@@ -273,6 +273,74 @@
       ["line", { x1: "13.5", y1: "13.5", x2: "18.5", y2: "18.5", stroke: "#ffffff", "stroke-width": "2" }],
       ["line", { x1: "18.5", y1: "13.5", x2: "13.5", y2: "18.5", stroke: "#ffffff", "stroke-width": "2" }],
     ],
+    sparkle: [
+      ["rect", { x: "4", y: "5", width: "24", height: "22", fill: "var(--paper)" }],
+      ["path", { d: "M4 23L11 16L16 20L21 15L28 22V27H4Z", fill: "var(--rule)" }],
+      ["path", { d: "M21.5 6.5C22 9.4 23.6 11 26.5 11.5C23.6 12 22 13.6 21.5 16.5C21 13.6 19.4 12 16.5 11.5C19.4 11 21 9.4 21.5 6.5Z", fill: "var(--accent)", stroke: "var(--ink)", "stroke-width": "1.2" }],
+      ["circle", { cx: "10.5", cy: "11", r: "2", fill: "var(--ink)" }],
+    ],
+    imgfilter: [
+      ["rect", { x: "4", y: "5", width: "24", height: "22", fill: "var(--paper)" }],
+      ["line", { x1: "9", y1: "11", x2: "23", y2: "11" }],
+      ["line", { x1: "9", y1: "16", x2: "23", y2: "16" }],
+      ["line", { x1: "9", y1: "21", x2: "23", y2: "21" }],
+      ["rect", { x: "18", y: "9", width: "4", height: "4", fill: "var(--accent)" }],
+      ["rect", { x: "10", y: "14", width: "4", height: "4", fill: "var(--ink)" }],
+      ["rect", { x: "15", y: "19", width: "4", height: "4", fill: "var(--accent)" }],
+    ],
+    palette: [
+      ["rect", { x: "4", y: "6", width: "8", height: "20", fill: "var(--accent)" }],
+      ["rect", { x: "12", y: "6", width: "8", height: "20", fill: "var(--paper)" }],
+      ["rect", { x: "20", y: "6", width: "8", height: "20", fill: "var(--rule)" }],
+    ],
+    circlecrop: [
+      ["rect", { x: "5", y: "5", width: "22", height: "22", fill: "var(--paper)", "stroke-dasharray": "3 2" }],
+      ["circle", { cx: "16", cy: "16", r: "9", fill: "var(--accent)", stroke: "var(--ink)", "stroke-width": "1.6" }],
+    ],
+    bgerase: [
+      ["rect", { x: "5", y: "5", width: "22", height: "22", fill: "var(--paper)", "stroke-dasharray": "3 2" }],
+      ["circle", { cx: "16", cy: "16", r: "6.5", fill: "var(--accent)", stroke: "var(--ink)", "stroke-width": "1.5" }],
+    ],
+    meme: [
+      ["rect", { x: "4", y: "5", width: "24", height: "22", fill: "var(--paper)" }],
+      ["line", { x1: "8", y1: "9.5", x2: "24", y2: "9.5", "stroke-width": "2.6" }],
+      ["line", { x1: "8", y1: "22.5", x2: "24", y2: "22.5", "stroke-width": "2.6" }],
+      ["circle", { cx: "16", cy: "16", r: "3.2", fill: "var(--accent)" }],
+    ],
+    xlgrid: [
+      ["rect", { x: "4", y: "5", width: "24", height: "22", fill: "var(--paper)" }],
+      ["line", { x1: "4", y1: "12", x2: "28", y2: "12" }],
+      ["line", { x1: "4", y1: "19", x2: "28", y2: "19" }],
+      ["line", { x1: "12", y1: "5", x2: "12", y2: "27" }],
+      ["line", { x1: "20", y1: "5", x2: "20", y2: "27" }],
+      ["rect", { x: "4", y: "5", width: "24", height: "7", fill: "var(--accent)", stroke: "var(--ink)" }],
+    ],
+    xlsearch: [
+      ["rect", { x: "4", y: "5", width: "24", height: "22", fill: "var(--paper)" }],
+      ["line", { x1: "4", y1: "12", x2: "28", y2: "12", opacity: "0.45" }],
+      ["line", { x1: "13", y1: "5", x2: "13", y2: "27", opacity: "0.45" }],
+      ["circle", { cx: "18", cy: "17", r: "5.5", fill: "var(--sheet)", stroke: "var(--accent)", "stroke-width": "2.2" }],
+      ["line", { x1: "22", y1: "21", x2: "26.5", y2: "25.5", stroke: "var(--accent)", "stroke-width": "2.4" }],
+    ],
+    xlpivot: [
+      ["rect", { x: "4", y: "5", width: "24", height: "22", fill: "var(--paper)" }],
+      ["rect", { x: "8", y: "17", width: "4", height: "7", fill: "var(--accent)", stroke: "var(--ink)", "stroke-width": "1.2" }],
+      ["rect", { x: "14", y: "11", width: "4", height: "13", fill: "var(--accent)", stroke: "var(--ink)", "stroke-width": "1.2" }],
+      ["rect", { x: "20", y: "14", width: "4", height: "10", fill: "var(--accent)", stroke: "var(--ink)", "stroke-width": "1.2" }],
+    ],
+    xlfilter: [
+      ["polygon", { points: "5,6 27,6 18,16 18,26 14,23 14,16", fill: "var(--accent)", stroke: "var(--ink)" }],
+    ],
+    xlsql: [
+      ["ellipse", { cx: "16", cy: "8", rx: "9", ry: "3.5", fill: "var(--accent)", stroke: "var(--ink)" }],
+      ["path", { d: "M7 8v15c0 2.5 18 2.5 18 0V8", fill: "var(--paper)" }],
+      ["path", { d: "M7 15.5c0 2.5 18 2.5 18 0", fill: "none", stroke: "var(--accent)" }],
+    ],
+    xlstats: [
+      ["rect", { x: "4", y: "5", width: "24", height: "22", fill: "var(--paper)" }],
+      ["polyline", { points: "7,22 12,15 17,18 24,10", fill: "none", stroke: "var(--accent)", "stroke-width": "2.4" }],
+      ["circle", { cx: "24", cy: "10", r: "2", fill: "var(--accent)", stroke: "none" }],
+    ],
   };
 
   const CATEGORIES = [
@@ -284,6 +352,12 @@
     "Edit PDF",
     "PDF Security",
     "PDF Intelligence",
+    "Image Tools",
+    "Convert & Style",
+    "Combine & Export",
+    "Edit & Inspect",
+    "CSV & Excel",
+    "Compare, Summarise & Export",
   ];
 
   // All 33 tools matching the user's screenshot
@@ -343,6 +417,49 @@
 
     // PDF Intelligence
     { id: "pdf-to-markdown", title: "PDF to Markdown", desc: "Convert headings, text & tables into clean .md markup.", category: "PDF Intelligence", color: "c-indigo", icon: "markdown", accept: [".pdf"], multiple: false, minFiles: 1, maxFiles: 1, selectLabel: "Select PDF file", actionLabel: "Convert to Markdown", endpoint: "/api/tools/pdf-to-markdown", intelBadge: true },
+
+    // Image Tools
+    { id: "gemini-star-remover", title: "Gemini Star Remover", desc: "Remove corner sparkle watermarks from Gemini images — no upload needed.", category: "Image Tools", color: "c-amber", icon: "sparkle", accept: [".png", ".jpg", ".jpeg", ".webp"], multiple: true, clientOnly: true },
+    { id: "image-compress", title: "Compress Image", desc: "Shrink PNG, JPG & WebP file sizes with live quality preview & batch ZIP.", category: "Image Tools", color: "c-green", icon: "compress", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: true, clientOnly: true, imageTool: true },
+    { id: "image-resize", title: "Resize Image", desc: "Resize by exact pixels, percentage, or social presets with aspect lock.", category: "Image Tools", color: "c-violet", icon: "resize", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: false, clientOnly: true, imageTool: true },
+    { id: "image-crop", title: "Crop & Rotate Image", desc: "Drag to crop with ratio presets, rotate 90°, and flip horizontally or vertically.", category: "Image Tools", color: "c-red", icon: "crop", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: false, clientOnly: true, imageTool: true },
+
+    // Convert & Style (Image Suite)
+    { id: "image-convert", title: "Image Converter", desc: "Convert batch images between PNG, JPG, WebP, BMP & ICO favicon.", category: "Convert & Style", color: "c-amber", icon: "image", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif"], multiple: true, clientOnly: true, imageTool: true },
+    { id: "image-watermark-tool", title: "Image Watermark", desc: "Stamp custom text or a tiled watermark grid with live opacity & angle.", category: "Convert & Style", color: "c-rose", icon: "watermark", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: false, clientOnly: true, imageTool: true },
+    { id: "image-filters", title: "Blur & Filters", desc: "Adjust brightness, contrast, saturation, blur, B&W, sepia & presets.", category: "Convert & Style", color: "c-pink", icon: "imgfilter", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: false, clientOnly: true, imageTool: true },
+
+    // Combine & Export (Image Suite)
+    { id: "img-to-pdf", title: "Image to PDF (Instant)", desc: "Turn one or many images into a single PDF right in your browser.", category: "Combine & Export", color: "c-red", icon: "pdfa", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: true, clientOnly: true, imageTool: true },
+    { id: "img-merge", title: "Merge Images", desc: "Join photos side by side, stacked, or in a grid with custom gap.", category: "Combine & Export", color: "c-red", icon: "merge", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: true, clientOnly: true, imageTool: true },
+    { id: "img-split", title: "Split Image", desc: "Cut a picture into a rows × columns grid and download pieces as ZIP.", category: "Combine & Export", color: "c-amber", icon: "split", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: false, clientOnly: true, imageTool: true },
+    { id: "img-round", title: "Round & Circle Crop", desc: "Round corners or create a circular avatar with transparent edges.", category: "Combine & Export", color: "c-violet", icon: "circlecrop", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: false, clientOnly: true, imageTool: true },
+
+    // Edit & Inspect (Image Suite)
+    { id: "img-bg-eraser", title: "Background Eraser", desc: "Click any solid background color to make it transparent with tolerance.", category: "Edit & Inspect", color: "c-green", icon: "bgerase", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: false, clientOnly: true, imageTool: true },
+    { id: "img-palette", title: "Color Palette & Picker", desc: "Extract top 8 dominant colors or click any pixel for its HEX code.", category: "Edit & Inspect", color: "c-pink", icon: "palette", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: false, clientOnly: true, imageTool: true },
+    { id: "img-meme", title: "Meme Maker", desc: "Multi-layer draggable captions, fonts, colors, templates & instant presets.", category: "Edit & Inspect", color: "c-rose", icon: "meme", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: false, clientOnly: true, imageTool: true },
+    { id: "img-meta-remover", title: "Metadata Remover", desc: "Scan JPG for EXIF/GPS/XMP data and download a clean metadata-free copy.", category: "Edit & Inspect", color: "c-security", icon: "sanitize", accept: [".png", ".jpg", ".jpeg", ".webp", ".bmp"], multiple: false, clientOnly: true, imageTool: true },
+
+    // CSV & Excel (Excel Studio — 16 Client-Side Tools)
+    { id: "xlsx-view", title: "View, Search & Sort", desc: "Open a file, search any column and click a heading to sort.", category: "CSV & Excel", color: "c-excel", icon: "xlsearch", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
+    { id: "xlsx-convert", title: "Excel ↔ CSV ↔ JSON", desc: "Convert the chosen sheet, or export every sheet of a workbook at once.", category: "CSV & Excel", color: "c-excel", icon: "xlgrid", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
+    { id: "xlsx-merge", title: "Merge Files", desc: "Combine several CSV or Excel files. Columns are matched by heading.", category: "CSV & Excel", color: "c-excel", icon: "merge", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: true, clientOnly: true, excelTool: true },
+    { id: "xlsx-split", title: "Split File", desc: "Break a large file into smaller ones, each with the header row.", category: "CSV & Excel", color: "c-excel", icon: "split", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
+    { id: "xlsx-dedupe", title: "Remove Duplicates", desc: "Delete repeated rows, comparing the whole row or one column.", category: "CSV & Excel", color: "c-excel", icon: "remove", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
+    { id: "xlsx-clean", title: "Clean Data", desc: "Trim spaces, drop empty rows and columns, and change letter case.", category: "CSV & Excel", color: "c-excel", icon: "sanitize", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
+    { id: "xlsx-columns", title: "Choose & Reorder Columns", desc: "Keep only the columns you need, in the order you want.", category: "CSV & Excel", color: "c-excel", icon: "organize", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
+    { id: "xlsx-replace", title: "Find & Replace", desc: "Change text across the whole file or in one column.", category: "CSV & Excel", color: "c-excel", icon: "edit", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
+
+    // Compare, Summarise & Export (Excel Studio)
+    { id: "xlsx-compare", title: "Compare Two Files", desc: "Find added, removed and changed rows. Upload the old file first, then the new one.", category: "Compare, Summarise & Export", color: "c-excel", icon: "compare", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: true, clientOnly: true, excelTool: true },
+    { id: "xlsx-lookup", title: "VLOOKUP / Join Files", desc: "Pull matching columns from a second file into the first. Upload the main file first.", category: "Compare, Summarise & Export", color: "c-excel", icon: "extract", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: true, clientOnly: true, excelTool: true },
+    { id: "xlsx-pivot", title: "Pivot Summary", desc: "Group rows and get totals, counts or averages.", category: "Compare, Summarise & Export", color: "c-excel", icon: "xlpivot", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
+    { id: "xlsx-filter", title: "Filter Rows", desc: "Keep only the rows that meet a condition, then download them.", category: "Compare, Summarise & Export", color: "c-excel", icon: "xlfilter", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
+    { id: "xlsx-splitcol", title: "Split Column", desc: "Break one column into several, such as full name into first and last.", category: "Compare, Summarise & Export", color: "c-excel", icon: "split", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
+    { id: "xlsx-combine", title: "Combine Columns", desc: "Join two columns into one new column.", category: "Compare, Summarise & Export", color: "c-excel", icon: "merge", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
+    { id: "xlsx-stats", title: "Column Statistics", desc: "See filled, empty and unique values, plus sum and average for each column.", category: "Compare, Summarise & Export", color: "c-excel", icon: "xlstats", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
+    { id: "xlsx-sql", title: "CSV / Excel to SQL", desc: "Turn rows into INSERT statements for MySQL, PostgreSQL or SQLite.", category: "Compare, Summarise & Export", color: "c-excel", icon: "xlsql", accept: [".csv", ".tsv", ".txt", ".xlsx", ".xls", ".xlsm", ".ods"], multiple: false, clientOnly: true, excelTool: true },
   ];
 
   const TOOL_RIGS = {
@@ -395,6 +512,43 @@
     "compare-pdf":       { type: "compare" },
     // PDF Intelligence
     "pdf-to-markdown":   { type: "convert", from: "PDF", to: "MD" },
+    // Image Tools
+    "gemini-star-remover":  { type: "sparkle" },
+    "image-compress":       { type: "press" },
+    "image-resize":         { type: "crop" },
+    "image-crop":           { type: "rotary" },
+    // Convert & Style (Image Suite)
+    "image-convert":        { type: "convert", from: "JPG", to: "PNG" },
+    "image-watermark-tool": { type: "stamp", label: "IMG" },
+    "image-filters":        { type: "scan" },
+    // Combine & Export (Image Suite)
+    "img-to-pdf":           { type: "convert", from: "JPG", to: "PDF" },
+    "img-merge":            { type: "stack" },
+    "img-split":            { type: "blade" },
+    "img-round":            { type: "crop" },
+    // Edit & Inspect (Image Suite)
+    "img-bg-eraser":        { type: "redact" },
+    "img-palette":          { type: "scan" },
+    "img-meme":             { type: "stamp", label: "TXT" },
+    "img-meta-remover":     { type: "eject" },
+    // CSV & Excel (Excel Studio)
+    "xlsx-view":            { type: "scan" },
+    "xlsx-convert":         { type: "convert", from: "XLS", to: "MD" },
+    "xlsx-merge":           { type: "stack" },
+    "xlsx-split":           { type: "blade" },
+    "xlsx-dedupe":          { type: "eject" },
+    "xlsx-clean":           { type: "redact" },
+    "xlsx-columns":         { type: "shuffle" },
+    "xlsx-replace":         { type: "stamp", label: "FIX" },
+    // Compare, Summarise & Export (Excel Studio)
+    "xlsx-compare":         { type: "compare" },
+    "xlsx-lookup":          { type: "pluck" },
+    "xlsx-pivot":           { type: "stamp", label: "SUM" },
+    "xlsx-filter":          { type: "eject" },
+    "xlsx-splitcol":        { type: "blade" },
+    "xlsx-combine":         { type: "stack" },
+    "xlsx-stats":           { type: "scan" },
+    "xlsx-sql":             { type: "convert", from: "XLS", to: "A2B" },
   };
 
   function el(tag, cls, text) {
@@ -441,7 +595,7 @@
   }
 
   function formatKey(label) {
-    const map = { DOC: "doc", XLS: "xls", PPT: "ppt", JPG: "jpg", HTM: "htm", A2B: "a2b", MD: "md", PDF: "pdf" };
+    const map = { DOC: "doc", XLS: "xls", PPT: "ppt", JPG: "jpg", PNG: "jpg", HTM: "htm", A2B: "a2b", MD: "md", PDF: "pdf" };
     return map[label] || "pdf";
   }
 
@@ -580,6 +734,49 @@
       loupe.appendChild(el("div", "compare-tab"));
       stage.appendChild(loupe);
       stage.appendChild(el("div", "rg-bed"));
+    } else if (t === "sparkle") {
+      const frame = el("div", "rg-sheet sparkle-frame");
+      frame.appendChild(el("div", "sparkle-sun"));
+      const scene = document.createElementNS(SVG_NS, "svg");
+      scene.setAttribute("viewBox", "0 0 76 48");
+      scene.setAttribute("class", "sparkle-scene");
+      const m1 = document.createElementNS(SVG_NS, "path");
+      m1.setAttribute("d", "M0 48 L0 35 L18 20 L34 34 L46 25 L76 48 Z");
+      m1.setAttribute("fill", "var(--ink)");
+      m1.setAttribute("opacity", "0.22");
+      const m2 = document.createElementNS(SVG_NS, "path");
+      m2.setAttribute("d", "M0 48 L22 29 L38 41 L54 27 L76 48 Z");
+      m2.setAttribute("fill", "var(--ink)");
+      m2.setAttribute("opacity", "0.38");
+      scene.appendChild(m1);
+      scene.appendChild(m2);
+      frame.appendChild(scene);
+
+      const star = document.createElementNS(SVG_NS, "svg");
+      star.setAttribute("viewBox", "0 0 24 24");
+      star.setAttribute("class", "sparkle-star");
+      const sp = document.createElementNS(SVG_NS, "path");
+      sp.setAttribute("d", "M12 1C13 7.2 16.8 11 23 12C16.8 13 13 16.8 12 23C11 16.8 7.2 13 1 12C7.2 11 11 7.2 12 1Z");
+      sp.setAttribute("fill", "var(--accent)");
+      star.appendChild(sp);
+      frame.appendChild(star);
+
+      frame.appendChild(el("div", "sparkle-ring"));
+
+      const ret = document.createElementNS(SVG_NS, "svg");
+      ret.setAttribute("viewBox", "0 0 24 24");
+      ret.setAttribute("class", "sparkle-reticle");
+      const corners = document.createElementNS(SVG_NS, "path");
+      corners.setAttribute("d", "M2 7V2H7 M17 2H22V7 M22 17V22H17 M7 22H2V17");
+      corners.setAttribute("fill", "none");
+      corners.setAttribute("stroke", "currentColor");
+      corners.setAttribute("stroke-width", "2.4");
+      corners.setAttribute("stroke-linecap", "square");
+      ret.appendChild(corners);
+      frame.appendChild(ret);
+
+      stage.appendChild(frame);
+      stage.appendChild(el("div", "rg-bed"));
     }
 
     wrap.appendChild(stage);
@@ -617,7 +814,38 @@
   const statusText = document.getElementById("status-text");
   const homeView = document.getElementById("home-view");
   const toolView = document.getElementById("tool-view");
+  const IMAGE_CATEGORIES = ["Image Tools", "Convert & Style", "Combine & Export", "Edit & Inspect"];
+  const EXCEL_CATEGORIES = ["CSV & Excel", "Compare, Summarise & Export"];
+  const SUITE_DEFS = [
+    { id: "All", label: "All Tools", categories: CATEGORIES.slice(1) },
+    { id: "PDF", label: "PDF", categories: CATEGORIES.slice(1).filter((c) => !IMAGE_CATEGORIES.includes(c) && !EXCEL_CATEGORIES.includes(c)) },
+    { id: "Image", label: "Image", categories: IMAGE_CATEGORIES },
+    { id: "Excel", label: "Excel", categories: EXCEL_CATEGORIES },
+  ];
+  const SUITE_MAP = Object.fromEntries(SUITE_DEFS.map((s) => [s.id, s]));
+
+  function getSuiteForCategory(cat) {
+    if (IMAGE_CATEGORIES.includes(cat)) return "Image";
+    if (EXCEL_CATEGORIES.includes(cat)) return "Excel";
+    return "PDF";
+  }
+
+  function getSuiteCategories(suiteId) {
+    return (SUITE_MAP[suiteId] || SUITE_MAP.All).categories;
+  }
+
   const categoryTabs = document.getElementById("category-tabs");
+  const pressHero = document.getElementById("press-hero");
+  const pdfSuiteHero = document.getElementById("pdf-suite-hero");
+  const imageSuiteHero = document.getElementById("image-suite-hero");
+  const excelSuiteHero = document.getElementById("excel-suite-hero");
+  const pdfHeroRigSlot = document.getElementById("pdf-hero-rig-slot");
+  const imageHeroRigSlot = document.getElementById("image-hero-rig-slot");
+  const excelHeroRigSlot = document.getElementById("excel-hero-rig-slot");
+  const howItWorksSection = document.getElementById("how-it-works");
+  const faqSection = document.getElementById("faq");
+  const toolsEyebrow = document.getElementById("tools-eyebrow");
+  const toolsHeading = document.getElementById("tools-heading");
   const toolSections = document.getElementById("tool-sections");
   const toolSearch = document.getElementById("tool-search");
   const searchClear = document.getElementById("search-clear");
@@ -681,6 +909,85 @@
   const doneTextPre = document.getElementById("done-text-pre");
   const doneAgainBtn = document.getElementById("done-again-btn");
 
+  const stageStarRemover = document.getElementById("stage-star-remover");
+  const srToolIcon = document.getElementById("sr-tool-icon");
+  const srToolTitle = document.getElementById("sr-tool-title");
+  const srToolDesc = document.getElementById("sr-tool-desc");
+  const srRigSlot = document.getElementById("sr-rig-slot");
+  const starRemoverRoot = document.getElementById("star-remover-root");
+  const stageImageTool = document.getElementById("stage-image-tool");
+  const itToolIcon = document.getElementById("it-tool-icon");
+  const itToolEyebrow = document.getElementById("it-tool-eyebrow");
+  const itToolTitle = document.getElementById("it-tool-title");
+  const itToolDesc = document.getElementById("it-tool-desc");
+  const itRigSlot = document.getElementById("it-rig-slot");
+  const imageToolRoot = document.getElementById("image-tool-root");
+  const stageExcelTool = document.getElementById("stage-excel-tool");
+  const xlToolIcon = document.getElementById("xl-tool-icon");
+  const xlToolEyebrow = document.getElementById("xl-tool-eyebrow");
+  const xlToolTitle = document.getElementById("xl-tool-title");
+  const xlToolDesc = document.getElementById("xl-tool-desc");
+  const xlRigSlot = document.getElementById("xl-rig-slot");
+  const excelToolRoot = document.getElementById("excel-tool-root");
+  let excelToolsScriptPromise = null;
+
+  function loadExcelToolsScript() {
+    if (window.DocPressExcelTools) return Promise.resolve();
+    if (excelToolsScriptPromise) return excelToolsScriptPromise;
+    excelToolsScriptPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "/static/excel-tools.js?v=2";
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => {
+        excelToolsScriptPromise = null;
+        reject(new Error("Could not load Excel tools engine."));
+      };
+      document.head.appendChild(s);
+    });
+    return excelToolsScriptPromise;
+  }
+
+  let imageToolsScriptPromise = null;
+
+  function loadImageToolsScript() {
+    if (window.DocPressImageTools) return Promise.resolve();
+    if (imageToolsScriptPromise) return imageToolsScriptPromise;
+    imageToolsScriptPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "/static/image-tools.js?v=11";
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => {
+        imageToolsScriptPromise = null;
+        reject(new Error("Could not load image tools engine."));
+      };
+      document.head.appendChild(s);
+    });
+    return imageToolsScriptPromise;
+  }
+
+  let starRemoverScriptPromise = null;
+
+  function loadStarRemoverScript() {
+    if (window.DocPressStarRemover) return Promise.resolve();
+    if (starRemoverScriptPromise) return starRemoverScriptPromise;
+    starRemoverScriptPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "/static/gemini-star-remover.js?v=7";
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => {
+        starRemoverScriptPromise = null;
+        reject(new Error("Could not load star remover engine."));
+      };
+      document.head.appendChild(s);
+    });
+    return starRemoverScriptPromise;
+  }
+
+  let activeMode = "press"; // "press" | "pdf" | "image"
+  let activeSuite = "All";
   let activeCategory = "All";
   let searchQuery = "";
   let collapsedCategories = new Set();
@@ -704,10 +1011,123 @@
     }
   }
 
-  function toggleTheme() {
-    const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  let activeWaveTimer = 0;
+  let activeWaveOverlay = null;
+  let activeWaveBeam = null;
+
+  function clearActiveWave() {
+    if (activeWaveTimer) {
+      window.clearTimeout(activeWaveTimer);
+      activeWaveTimer = 0;
+    }
+    if (activeWaveOverlay) {
+      activeWaveOverlay.remove();
+      activeWaveOverlay = null;
+    }
+    if (activeWaveBeam) {
+      activeWaveBeam.remove();
+      activeWaveBeam = null;
+    }
+  }
+
+  function runSquareWave({ originEl, tileColor, edgeColor = "", isSuite = false, onSwap, spread = 240, dur = 180 }) {
+    clearActiveWave();
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      if (onSwap) onSwap();
+      return;
+    }
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const rect = originEl ? originEl.getBoundingClientRect() : { left: vw - 36, top: 24, width: 36, height: 36 };
+    const ox = rect.left + rect.width / 2;
+    const oy = rect.top + rect.height / 2;
+
+    // Keep tile count crisp & lightweight (60–120 tiles max) for instant 60fps on every device
+    const cols = Math.max(8, Math.min(14, Math.round(vw / 110)));
+    const rows = Math.max(5, Math.min(9, Math.round(vh / 100)));
+    const maxDist = Math.hypot(Math.max(ox, vw - ox), Math.max(oy, vh - oy)) || 1;
+
+    const overlay = document.createElement("div");
+    overlay.className = `theme-sq-overlay${isSuite ? " is-suite-wave" : ""}`;
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    overlay.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+    if (edgeColor) overlay.style.setProperty("--sq-edge", edgeColor);
+
+    const frag = document.createDocumentFragment();
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const cx = (c + 0.5) * (vw / cols);
+        const cy = (r + 0.5) * (vh / rows);
+        const dist = Math.hypot(cx - ox, cy - oy);
+        const jitter = ((r * 73 + c * 137) % 28) - 14;
+        const delay = Math.max(0, Math.round((dist / maxDist) * spread + jitter));
+
+        const sq = document.createElement("span");
+        sq.className = "theme-sq-tile";
+        sq.style.backgroundColor = tileColor;
+        sq.style.setProperty("--sq-delay", `${delay}ms`);
+        frag.appendChild(sq);
+      }
+    }
+    overlay.appendChild(frag);
+    document.body.appendChild(overlay);
+    activeWaveOverlay = overlay;
+
+    if (isSuite) {
+      const nav = document.querySelector(".navbar");
+      if (nav) {
+        const beam = document.createElement("span");
+        beam.className = "suite-wave-bar";
+        beam.setAttribute("aria-hidden", "true");
+        beam.style.backgroundColor = edgeColor || tileColor;
+        nav.appendChild(beam);
+        activeWaveBeam = beam;
+      }
+    }
+
+    // Swap theme/suite immediately underneath the dissolving squares
+    if (onSwap) onSwap();
+
+    // Commit initial frame then shrink squares away in one single pass
+    void overlay.offsetWidth;
+    window.requestAnimationFrame(() => {
+      if (activeWaveOverlay !== overlay) return;
+      overlay.classList.add("is-clearing");
+      if (activeWaveBeam) activeWaveBeam.classList.add("is-firing");
+    });
+
+    activeWaveTimer = window.setTimeout(clearActiveWave, spread + dur + 100);
+  }
+
+  function applyThemeNow(next) {
     htmlEl.setAttribute("data-theme", next);
+    if (themeToggle) themeToggle.setAttribute("aria-pressed", String(next === "dark"));
     try { window.localStorage.setItem(THEME_KEY, next); } catch { /* ignore */ }
+  }
+
+  function toggleTheme(e) {
+    if (e && e.detail > 0 && themeToggle) themeToggle.blur();
+    const prev = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    const next = prev === "dark" ? "light" : "dark";
+    const curSuite = htmlEl.getAttribute("data-suite") || "pdf";
+    const oldBg = prev === "dark" ? "#171513" : "#f4efe6";
+    const edgeColor = curSuite === "image"
+      ? (next === "dark" ? "rgba(76, 141, 255, 0.45)" : "rgba(30, 96, 213, 0.35)")
+      : curSuite === "excel"
+        ? (next === "dark" ? "rgba(47, 179, 108, 0.45)" : "rgba(22, 124, 70, 0.35)")
+        : (next === "dark" ? "rgba(229, 73, 58, 0.45)" : "rgba(217, 56, 41, 0.35)");
+    runSquareWave({
+      originEl: themeToggle,
+      tileColor: oldBg,
+      edgeColor,
+      isSuite: false,
+      onSwap: () => applyThemeNow(next),
+      spread: 240,
+      dur: 180,
+    });
   }
 
   function formatBytes(bytes) {
@@ -745,6 +1165,9 @@
     stageWorkspace.hidden = name !== "workspace";
     stageProcessing.hidden = name !== "processing";
     stageDone.hidden = name !== "done";
+    if (stageStarRemover) stageStarRemover.hidden = name !== "star-remover";
+    if (stageImageTool) stageImageTool.hidden = name !== "image-tool";
+    if (stageExcelTool) stageExcelTool.hidden = name !== "excel-tool";
     if (name === "processing" && activeTool) {
       mountSlot(processingRigSlot, TOOL_RIGS[activeTool.id] || { type: "press" }, "rig-lg", "rig-active");
     } else if (name === "done") {
@@ -757,32 +1180,66 @@
     el.hidden = !msg;
   }
 
-  function renderCategories() {
-    categoryTabs.textContent = "";
-    CATEGORIES.forEach((cat) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `cat-tab${cat === activeCategory ? " active" : ""}`;
-      btn.textContent = cat;
-      btn.addEventListener("click", () => {
-        activeCategory = cat;
-        if (cat !== "All") collapsedCategories.delete(cat);
-        renderCategories();
-        renderToolSections();
-      });
-      categoryTabs.appendChild(btn);
+  function updateNavSuiteCounts() {
+    const pdfCount = String(TOOLS.filter((t) => getSuiteForCategory(t.category) === "PDF").length);
+    const imgCount = String(TOOLS.filter((t) => getSuiteForCategory(t.category) === "Image").length);
+    const xlCount = String(TOOLS.filter((t) => getSuiteForCategory(t.category) === "Excel").length);
+    ["nav-count-pdf", "mnav-count-pdf"].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = pdfCount;
     });
+    ["nav-count-image", "mnav-count-image"].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = imgCount;
+    });
+    ["nav-count-excel", "mnav-count-excel"].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = xlCount;
+    });
+  }
 
-    if (activeCategory === "All" && !searchQuery.trim()) {
-      const allCats = CATEGORIES.slice(1);
-      const allCollapsed = allCats.every((c) => collapsedCategories.has(c));
+  function renderCategories() {
+    updateNavSuiteCounts();
+    categoryTabs.textContent = "";
+
+    const suiteCats = getSuiteCategories(activeSuite);
+    const showSubTabs = activeSuite !== "All" && suiteCats.length > 1;
+    const showToggleAll = activeCategory === "All" && !searchQuery.trim() && suiteCats.length > 1;
+
+    if (!showSubTabs && !showToggleAll) {
+      categoryTabs.hidden = true;
+      return;
+    }
+    categoryTabs.hidden = false;
+
+    if (showSubTabs) {
+      const tabs = ["All", ...suiteCats];
+      tabs.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.role = "tab";
+        btn.setAttribute("aria-selected", String(cat === activeCategory));
+        btn.className = `cat-tab${cat === activeCategory ? " active" : ""}`;
+        btn.textContent = cat === "All" ? `All ${SUITE_MAP[activeSuite].label}` : cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          if (cat !== "All") collapsedCategories.delete(cat);
+          renderCategories();
+          renderToolSections();
+        });
+        categoryTabs.appendChild(btn);
+      });
+    }
+
+    if (showToggleAll) {
+      const allCollapsed = suiteCats.every((c) => collapsedCategories.has(c));
       const allBtn = document.createElement("button");
       allBtn.type = "button";
       allBtn.className = "cat-tab cat-tab-toggle-all";
       allBtn.textContent = allCollapsed ? "Expand all" : "Collapse all";
       allBtn.addEventListener("click", () => {
-        if (allCollapsed) collapsedCategories.clear();
-        else allCats.forEach((c) => collapsedCategories.add(c));
+        if (allCollapsed) suiteCats.forEach((c) => collapsedCategories.delete(c));
+        else suiteCats.forEach((c) => collapsedCategories.add(c));
         renderCategories();
         renderToolSections();
       });
@@ -831,8 +1288,10 @@
   function renderToolSections() {
     toolSections.textContent = "";
     const q = searchQuery.trim().toLowerCase();
-    const cats = activeCategory === "All" ? CATEGORIES.slice(1) : [activeCategory];
+    const suiteCats = getSuiteCategories(activeSuite);
+    const cats = activeCategory === "All" ? suiteCats : [activeCategory];
     let totalShown = 0;
+    let lastSuite = null;
 
     cats.forEach((cat) => {
       const groupTools = TOOLS.filter((t) => {
@@ -842,11 +1301,28 @@
           t.title.toLowerCase().includes(q) ||
           t.desc.toLowerCase().includes(q) ||
           t.category.toLowerCase().includes(q) ||
+          getSuiteForCategory(t.category).toLowerCase().includes(q) ||
           t.accept.some((ext) => ext.includes(q))
         );
       });
       if (groupTools.length === 0) return;
       totalShown += groupTools.length;
+
+      // Show crisp suite divider banner ("PDF" / "IMAGE" / "EXCEL") when viewing All Tools
+      const catSuite = getSuiteForCategory(cat);
+      if (activeSuite === "All" && activeCategory === "All" && !q && catSuite !== lastSuite) {
+        const suiteCount = TOOLS.filter((t) => getSuiteForCategory(t.category) === catSuite).length;
+        const banner = el("div", "suite-banner");
+        const bannerLeft = el("div", "suite-banner-left");
+        const kickerMod = catSuite === "Image" ? " suite-banner-kicker--image" : catSuite === "Excel" ? " suite-banner-kicker--excel" : "";
+        const kickerTxt = catSuite === "Image" ? "IMAGE SUITE" : catSuite === "Excel" ? "EXCEL STUDIO" : "PDF SUITE";
+        bannerLeft.appendChild(el("span", `suite-banner-kicker${kickerMod}`, kickerTxt));
+        bannerLeft.appendChild(el("span", "suite-banner-count", `${suiteCount} ${suiteCount === 1 ? "tool" : "tools"}`));
+        banner.appendChild(bannerLeft);
+        banner.appendChild(el("span", "suite-banner-rule"));
+        toolSections.appendChild(banner);
+        lastSuite = catSuite;
+      }
 
       const section = document.createElement("section");
       const isCollapsed = !q && collapsedCategories.has(cat);
@@ -909,9 +1385,15 @@
 
   function updateNavHighlight(routeId) {
     const resolved = (!routeId || routeId === "home") ? "home"
-      : (routeId === "how-it-works" || routeId === "faq" || routeId === "all-tools")
+      : (routeId === "how-it-works" || routeId === "faq" || routeId === "all-tools" || routeId === "pdf" || routeId === "image" || routeId === "excel")
         ? routeId
-        : "all-tools";
+        : (activeTool
+            ? (getSuiteForCategory(activeTool.category) === "Image"
+                ? "image"
+                : getSuiteForCategory(activeTool.category) === "Excel"
+                  ? "excel"
+                  : "pdf")
+            : "pdf");
     document.querySelectorAll(".nav-links a, .mobile-nav a").forEach((a) => {
       const target = a.getAttribute("data-nav");
       const active = target === resolved;
@@ -957,14 +1439,75 @@
     }
   }
 
-  function openHome() {
+  function setSuiteTheme(suite) {
+    if (suite === "image") htmlEl.setAttribute("data-suite", "image");
+    else if (suite === "excel") htmlEl.setAttribute("data-suite", "excel");
+    else htmlEl.removeAttribute("data-suite");
+  }
+
+  function applyViewMode(mode, shouldScrollTop = false) {
+    activeMode = mode;
+    const isPress = mode === "press";
+    const isPdf = mode === "pdf";
+    const isImage = mode === "image";
+    const isExcel = mode === "excel";
+
+    setSuiteTheme(isImage ? "image" : isExcel ? "excel" : "pdf");
+
+    if (pressHero) pressHero.hidden = !isPress;
+    if (howItWorksSection) howItWorksSection.hidden = !isPress;
+    if (faqSection) faqSection.hidden = !isPress;
+    if (pdfSuiteHero) pdfSuiteHero.hidden = !isPdf;
+    if (imageSuiteHero) imageSuiteHero.hidden = !isImage;
+    if (excelSuiteHero) excelSuiteHero.hidden = !isExcel;
+    homeView.dataset.mode = mode;
+
+    if (isPdf && pdfHeroRigSlot && !pdfHeroRigSlot.firstChild) {
+      mountSlot(pdfHeroRigSlot, { type: "press" }, "rig-lg", "rig-idle");
+    }
+    if (isImage && imageHeroRigSlot && !imageHeroRigSlot.firstChild) {
+      mountSlot(imageHeroRigSlot, { type: "sparkle" }, "rig-lg", "rig-idle");
+    }
+    if (isExcel && excelHeroRigSlot && !excelHeroRigSlot.firstChild) {
+      mountSlot(excelHeroRigSlot, { type: "convert", from: "XLS", to: "MD" }, "rig-lg", "rig-idle");
+    }
+
+    if (isPdf) {
+      activeSuite = "PDF";
+      if (toolsEyebrow) toolsEyebrow.textContent = "PDF Workbench";
+      if (toolsHeading) toolsHeading.textContent = "All PDF tools";
+      if (toolSearch) toolSearch.placeholder = "Find a PDF tool…";
+    } else if (isImage) {
+      activeSuite = "Image";
+      if (toolsEyebrow) toolsEyebrow.textContent = "Image Studio";
+      if (toolsHeading) toolsHeading.textContent = "All image tools";
+      if (toolSearch) toolSearch.placeholder = "Find an image tool…";
+    } else if (isExcel) {
+      activeSuite = "Excel";
+      if (toolsEyebrow) toolsEyebrow.textContent = "Excel Studio";
+      if (toolsHeading) toolsHeading.textContent = "All CSV & Excel tools";
+      if (toolSearch) toolSearch.placeholder = "Find an Excel or CSV tool…";
+    } else {
+      activeSuite = "All";
+      if (toolsEyebrow) toolsEyebrow.textContent = "Back Room";
+      if (toolsHeading) toolsHeading.textContent = "All tools on this bench";
+      if (toolSearch) toolSearch.placeholder = "Find a PDF, image, or Excel tool…";
+    }
+
+    activeCategory = "All";
+    renderCategories();
+    renderToolSections();
+    if (shouldScrollTop) window.scrollTo(0, 0);
+  }
+
+  function openHome(mode = "press") {
     activeTool = null;
     clearSelectedFiles();
     revokeResultUrl();
     homeView.hidden = false;
     toolView.hidden = true;
-    updateNavHighlight("home");
-    window.scrollTo(0, 0);
+    applyViewMode(mode, true);
+    updateNavHighlight(mode === "pdf" ? "pdf" : mode === "image" ? "image" : mode === "excel" ? "excel" : "home");
   }
 
   function openTool(toolId) {
@@ -977,7 +1520,91 @@
 
     homeView.hidden = true;
     toolView.hidden = false;
+    const toolSuite = getSuiteForCategory(tool.category);
+    const suiteKey = toolSuite === "Image" ? "image" : toolSuite === "Excel" ? "excel" : "pdf";
+    setSuiteTheme(suiteKey);
+    document.querySelectorAll("#tool-view .back-link").forEach((link) => {
+      link.href = `#${suiteKey}`;
+      link.textContent = suiteKey === "image" ? "Back to Image Studio" : suiteKey === "excel" ? "Back to Excel Studio" : "Back to PDF Suite";
+    });
     updateNavHighlight(tool.id);
+
+    if (tool.clientOnly && tool.id === "gemini-star-remover") {
+      if (srToolIcon) {
+        srToolIcon.className = `tool-badge-lg ${tool.color}`;
+        srToolIcon.textContent = "";
+        srToolIcon.appendChild(iconSvg(ICONS[tool.icon] || ICONS.sparkle, 36));
+      }
+      if (srToolTitle) srToolTitle.textContent = tool.title;
+      if (srToolDesc) srToolDesc.textContent = "Remove the small sparkle star mark from the corner of Gemini & Nano Banana images. Runs 100% in your browser; images never upload.";
+      mountSlot(srRigSlot, TOOL_RIGS[tool.id] || { type: "sparkle" }, "rig-md", "rig-idle");
+      showStage("star-remover");
+      window.scrollTo(0, 0);
+      loadStarRemoverScript()
+        .then(() => {
+          if (window.DocPressStarRemover && starRemoverRoot) {
+            window.DocPressStarRemover.mount(starRemoverRoot);
+          }
+        })
+        .catch(() => {
+          if (starRemoverRoot) {
+            starRemoverRoot.textContent = "Failed to load Gemini Star Remover engine. Please refresh and try again.";
+          }
+        });
+      return;
+    }
+
+    if (tool.clientOnly && tool.excelTool) {
+      if (xlToolIcon) {
+        xlToolIcon.className = `tool-badge-lg ${tool.color}`;
+        xlToolIcon.textContent = "";
+        xlToolIcon.appendChild(iconSvg(ICONS[tool.icon] || ICONS.xlgrid, 36));
+      }
+      if (xlToolEyebrow) xlToolEyebrow.textContent = `${tool.category.toUpperCase()} · BROWSER ENGINE`;
+      if (xlToolTitle) xlToolTitle.textContent = tool.title;
+      if (xlToolDesc) xlToolDesc.textContent = tool.desc;
+      mountSlot(xlRigSlot, TOOL_RIGS[tool.id] || { type: "scan" }, "rig-md", "rig-idle");
+      showStage("excel-tool");
+      window.scrollTo(0, 0);
+      loadExcelToolsScript()
+        .then(() => {
+          if (window.DocPressExcelTools && excelToolRoot) {
+            window.DocPressExcelTools.mount(tool.id, excelToolRoot);
+          }
+        })
+        .catch(() => {
+          if (excelToolRoot) {
+            excelToolRoot.textContent = "Failed to load Excel tools engine. Please refresh and try again.";
+          }
+        });
+      return;
+    }
+
+    if (tool.clientOnly && tool.imageTool) {
+      if (itToolIcon) {
+        itToolIcon.className = `tool-badge-lg ${tool.color}`;
+        itToolIcon.textContent = "";
+        itToolIcon.appendChild(iconSvg(ICONS[tool.icon] || ICONS.image, 36));
+      }
+      if (itToolEyebrow) itToolEyebrow.textContent = `${tool.category.toUpperCase()} · BROWSER ENGINE`;
+      if (itToolTitle) itToolTitle.textContent = tool.title;
+      if (itToolDesc) itToolDesc.textContent = tool.desc;
+      mountSlot(itRigSlot, TOOL_RIGS[tool.id] || { type: "press" }, "rig-md", "rig-idle");
+      showStage("image-tool");
+      window.scrollTo(0, 0);
+      loadImageToolsScript()
+        .then(() => {
+          if (window.DocPressImageTools && imageToolRoot) {
+            window.DocPressImageTools.mount(tool.id, imageToolRoot);
+          }
+        })
+        .catch(() => {
+          if (imageToolRoot) {
+            imageToolRoot.textContent = "Failed to load image tool engine. Please refresh and try again.";
+          }
+        });
+      return;
+    }
 
     fileInput.accept = tool.accept.join(",");
     fileInput.multiple = tool.multiple;
@@ -2081,24 +2708,70 @@
     submitForm(fd);
   }
 
+  let hasBootedRoute = false;
+
   function handleRoute() {
+    const isInitial = !hasBootedRoute;
+    hasBootedRoute = true;
+    const prevSuite = htmlEl.getAttribute("data-suite") || "pdf";
+    const finishBoot = () => {
+      if (isInitial) {
+        // Force style flush before lifting boot-view so color transitions never replay on first paint
+        void document.documentElement.offsetHeight;
+        htmlEl.removeAttribute("data-boot-view");
+      } else {
+        htmlEl.removeAttribute("data-boot-view");
+      }
+    };
     const rawHash = window.location.hash || "";
+    if (rawHash === "#pdf" || rawHash === "#image" || rawHash === "#excel") {
+      const targetMode = rawHash === "#image" ? "image" : rawHash === "#excel" ? "excel" : "pdf";
+      if (!isInitial && prevSuite !== targetMode) {
+        const originEl = document.querySelector(`.nav-links a[data-nav="${targetMode}"]`) || document.querySelector(".nav-links");
+        const isDark = htmlEl.getAttribute("data-theme") === "dark";
+        const waveColor = targetMode === "image"
+          ? (isDark ? "rgba(76, 141, 255, 0.5)" : "rgba(30, 96, 213, 0.34)")
+          : targetMode === "excel"
+            ? (isDark ? "rgba(47, 179, 108, 0.5)" : "rgba(22, 124, 70, 0.34)")
+            : (isDark ? "rgba(229, 73, 58, 0.5)" : "rgba(217, 56, 41, 0.34)");
+        const edgeColor = targetMode === "image"
+          ? (isDark ? "#4c8dff" : "#1e60d5")
+          : targetMode === "excel"
+            ? (isDark ? "#2fb36c" : "#167c46")
+            : (isDark ? "#e5493a" : "#d93829");
+        runSquareWave({
+          originEl,
+          tileColor: waveColor,
+          edgeColor,
+          isSuite: true,
+          onSwap: () => openHome(targetMode),
+          spread: 340,
+          dur: 250,
+        });
+      } else {
+        openHome(targetMode);
+      }
+      finishBoot();
+      return;
+    }
     if (rawHash === "#how-it-works" || rawHash === "#faq" || rawHash === "#all-tools" || rawHash === "#main-content") {
-      if (toolView && !toolView.hidden) openHome();
+      if (toolView && !toolView.hidden || activeMode !== "press") openHome("press");
       const id = rawHash.slice(1);
       const target = document.getElementById(id);
       if (target) target.scrollIntoView({ behavior: "smooth" });
       updateNavHighlight(id === "main-content" ? "home" : id);
+      finishBoot();
       return;
     }
     const raw = rawHash.replace(/^#\/?/, "").trim();
-    if (!raw) openHome();
+    if (!raw) openHome("press");
     else openTool(raw);
+    finishBoot();
   }
 
   let navScrollTicking = false;
   window.addEventListener("scroll", () => {
-    if (!homeView || homeView.hidden || navScrollTicking) return;
+    if (!homeView || homeView.hidden || activeMode !== "press" || navScrollTicking) return;
     navScrollTicking = true;
     window.requestAnimationFrame(() => {
       const y = window.scrollY + 140;
@@ -2134,7 +2807,6 @@
           statusPill.className = "status-pill status-warn";
         }
       }
-      renderToolSections();
     } catch {
       if (statusText && statusPill) {
         statusText.textContent = "Offline";
@@ -2159,6 +2831,7 @@
   searchResetBtn.addEventListener("click", () => {
     toolSearch.value = "";
     searchQuery = "";
+    activeSuite = activeMode === "image" ? "Image" : activeMode === "excel" ? "Excel" : activeMode === "pdf" ? "PDF" : "All";
     activeCategory = "All";
     searchClear.hidden = true;
     renderCategories();
@@ -2836,7 +3509,7 @@
   initTheme();
   mountLedgerRigs();
   initFaqAnimations();
-  renderCategories();
-  renderToolSections();
-  checkHealth().finally(handleRoute);
+  updateNavSuiteCounts();
+  handleRoute();
+  checkHealth();
 })();

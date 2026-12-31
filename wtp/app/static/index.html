@@ -5,7 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DocPress — Press PDFs smaller</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/boot.js?v=9"></script>
+  <link rel="stylesheet" href="/static/style.css?v=12">
 </head>
 
 <body>
@@ -20,6 +21,9 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#/" data-nav="home">Press</a>
+        <a href="#pdf" data-nav="pdf"><span>PDF</span><span class="nav-count" id="nav-count-pdf">42</span></a>
+        <a href="#image" data-nav="image"><span>Image</span><span class="nav-count" id="nav-count-image">15</span></a>
+        <a href="#excel" data-nav="excel"><span>Excel</span><span class="nav-count" id="nav-count-excel">16</span></a>
         <a href="#how-it-works" data-nav="how-it-works">Process</a>
         <a href="#faq" data-nav="faq">Notes</a>
         <a href="#all-tools" data-nav="all-tools">Tools</a>
@@ -59,6 +63,9 @@
 
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
       <a href="#/" data-nav="home">Press</a>
+      <a href="#pdf" data-nav="pdf">PDF <span class="nav-count" id="mnav-count-pdf">42</span></a>
+      <a href="#image" data-nav="image">Image <span class="nav-count" id="mnav-count-image">15</span></a>
+      <a href="#excel" data-nav="excel">Excel <span class="nav-count" id="mnav-count-excel">16</span></a>
       <a href="#how-it-works" data-nav="how-it-works">Process</a>
       <a href="#faq" data-nav="faq">Notes</a>
       <a href="#all-tools" data-nav="all-tools">Tools</a>
@@ -68,8 +75,110 @@
   <main id="main-content">
     <!-- HOME VIEW -->
     <section id="home-view" class="home-view">
-      <!-- Asymmetric Workshop Hero -->
-      <div class="workshop-hero">
+      <!-- Dedicated PDF Suite Hero (visible on #pdf) -->
+      <div id="pdf-suite-hero" class="suite-hero suite-hero--pdf" hidden>
+        <div class="container suite-hero-grid">
+          <div class="suite-hero-copy">
+            <p class="suite-hero-kicker">PDF Workbench — 42 Server Tools</p>
+            <h1 class="suite-hero-title">PDF Suite.</h1>
+            <p class="suite-hero-sub">
+              Merge, split, compress, convert, sign, redact, annotate, and repair PDF documents from one focused workbench.
+            </p>
+            <div class="suite-quick-links">
+              <a href="#/compress-pdf" class="suite-quick-btn suite-quick-btn--primary">Compress PDF →</a>
+              <a href="#/merge-pdf" class="suite-quick-btn">Merge PDF</a>
+              <a href="#/split-pdf" class="suite-quick-btn">Split PDF</a>
+              <a href="#/word-to-pdf" class="suite-quick-btn">WORD to PDF</a>
+            </div>
+            <dl class="hero-specs suite-hero-specs">
+              <div>
+                <dt>Tools</dt>
+                <dd>42 PDF Tools</dd>
+              </div>
+              <div>
+                <dt>Categories</dt>
+                <dd>7 Workflows</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="suite-hero-plate" aria-hidden="true">
+            <div class="suite-plate-label">BENCH 01 · PDF PRESS</div>
+            <div id="pdf-hero-rig-slot" class="suite-hero-rig-slot"></div>
+            <div class="suite-plate-foot">LOSSLESS · SECURE · AUTO-DELETED</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Image Studio Hero (visible on #image) -->
+      <div id="image-suite-hero" class="suite-hero suite-hero--image" hidden>
+        <div class="container suite-hero-grid">
+          <div class="suite-hero-copy">
+            <p class="suite-hero-kicker">Image Studio — 15 Browser Tools</p>
+            <h1 class="suite-hero-title">Image Studio.</h1>
+            <p class="suite-hero-sub">
+              Erase Gemini corner stars, compress, resize, crop, remove backgrounds, build memes, inspect metadata, and convert images — all right inside your browser with zero uploads.
+            </p>
+            <div class="suite-quick-links">
+              <a href="#/gemini-star-remover" class="suite-quick-btn suite-quick-btn--primary">Gemini Star Remover →</a>
+              <a href="#/image-compress" class="suite-quick-btn">Compress Image</a>
+              <a href="#/img-bg-eraser" class="suite-quick-btn">Background Eraser</a>
+              <a href="#/img-to-pdf" class="suite-quick-btn">Image to PDF</a>
+            </div>
+            <dl class="hero-specs suite-hero-specs">
+              <div>
+                <dt>Tools</dt>
+                <dd>15 Image Tools</dd>
+              </div>
+              <div>
+                <dt>Privacy</dt>
+                <dd>100% In-Browser</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="suite-hero-plate suite-hero-plate--image" aria-hidden="true">
+            <div class="suite-plate-label">STUDIO 02 · CANVAS ENGINE</div>
+            <div id="image-hero-rig-slot" class="suite-hero-rig-slot"></div>
+            <div class="suite-plate-foot">PNG · JPG · WEBP · BMP · ICO · PDF</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Excel Studio Hero (visible on #excel) -->
+      <div id="excel-suite-hero" class="suite-hero suite-hero--excel" hidden>
+        <div class="container suite-hero-grid">
+          <div class="suite-hero-copy">
+            <p class="suite-hero-kicker">Excel Studio — 16 Browser Tools</p>
+            <h1 class="suite-hero-title">Excel Studio.</h1>
+            <p class="suite-hero-sub">
+              View, search, sort, clean, deduplicate, merge, split, compare, VLOOKUP, pivot, filter, and convert CSV &amp; Excel files — right inside your browser with zero uploads.
+            </p>
+            <div class="suite-quick-links">
+              <a href="#/xlsx-view" class="suite-quick-btn suite-quick-btn--primary">View &amp; Search →</a>
+              <a href="#/xlsx-convert" class="suite-quick-btn">Excel ↔ CSV ↔ JSON</a>
+              <a href="#/xlsx-pivot" class="suite-quick-btn">Pivot Summary</a>
+              <a href="#/xlsx-compare" class="suite-quick-btn">Compare Files</a>
+            </div>
+            <dl class="hero-specs suite-hero-specs">
+              <div>
+                <dt>Tools</dt>
+                <dd>16 Excel Tools</dd>
+              </div>
+              <div>
+                <dt>Privacy</dt>
+                <dd>100% In-Browser</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="suite-hero-plate suite-hero-plate--excel" aria-hidden="true">
+            <div class="suite-plate-label">STUDIO 03 · SHEET ENGINE</div>
+            <div id="excel-hero-rig-slot" class="suite-hero-rig-slot"></div>
+            <div class="suite-plate-foot">XLSX · XLS · CSV · TSV · ODS · JSON · SQL</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asymmetric Workshop Hero (visible on #/) -->
+      <div id="press-hero" class="workshop-hero">
         <div class="container hero-split">
           <div class="hero-copy">
             <p class="hero-kicker">Bench No. 01 — Lossless PDF Press</p>
@@ -318,8 +427,8 @@
         <div class="container">
           <div class="tools-head">
             <div>
-              <p class="eyebrow">Back Room</p>
-              <h2>Other tools on this bench</h2>
+              <p id="tools-eyebrow" class="eyebrow">Back Room</p>
+              <h2 id="tools-heading">All tools on this bench</h2>
             </div>
             <div class="search-wrap">
               <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -493,6 +602,68 @@
           </div>
         </div>
       </div>
+
+      <!-- Sub-stage 5: Client-side Image Tool (Gemini Star Remover) -->
+      <div id="stage-star-remover" class="stage-select stage-star-remover" hidden>
+        <div class="stage-top-nav">
+          <a href="#image" class="back-link" data-back="image">Back to Image Studio</a>
+          <span class="sr-local-pill">LOCAL · NO UPLOAD</span>
+        </div>
+
+        <div class="select-card sr-shell">
+          <div class="sr-head">
+            <div id="sr-tool-icon" class="tool-badge-lg c-amber" aria-hidden="true"></div>
+            <div class="sr-head-copy">
+              <p class="eyebrow">IMAGE TOOLS · BROWSER ENGINE</p>
+              <h1 id="sr-tool-title" class="stage-title">Gemini Star Remover</h1>
+              <p id="sr-tool-desc" class="stage-desc">Remove the small sparkle star mark from the corner of Gemini &amp; Nano Banana images. Runs 100% in your browser; images never upload.</p>
+            </div>
+            <div id="sr-rig-slot" class="sr-rig-slot" aria-hidden="true"></div>
+          </div>
+          <div id="star-remover-root" class="sr-root"></div>
+        </div>
+      </div>
+
+      <!-- Sub-stage 6: Client-side Image Tools Suite (Compress, Resize, Crop, Convert, Watermark, Filters) -->
+      <div id="stage-image-tool" class="stage-select stage-star-remover" hidden>
+        <div class="stage-top-nav">
+          <a href="#image" class="back-link" data-back="image">Back to Image Studio</a>
+          <span class="sr-local-pill">LOCAL · NO UPLOAD</span>
+        </div>
+
+        <div class="select-card sr-shell">
+          <div class="sr-head">
+            <div id="it-tool-icon" class="tool-badge-lg c-amber" aria-hidden="true"></div>
+            <div class="sr-head-copy">
+              <p id="it-tool-eyebrow" class="eyebrow">IMAGE SUITE · BROWSER ENGINE</p>
+              <h1 id="it-tool-title" class="stage-title">Image Tool</h1>
+              <p id="it-tool-desc" class="stage-desc"></p>
+            </div>
+            <div id="it-rig-slot" class="sr-rig-slot" aria-hidden="true"></div>
+          </div>
+          <div id="image-tool-root" class="it-root"></div>
+        </div>
+      </div>
+      <!-- Sub-stage 7: Client-side CSV & Excel Studio (16 spreadsheet tools) -->
+      <div id="stage-excel-tool" class="stage-select stage-star-remover stage-excel-tool" hidden>
+        <div class="stage-top-nav">
+          <a href="#excel" class="back-link" data-back="excel">Back to Excel Studio</a>
+          <span class="sr-local-pill">LOCAL · NO UPLOAD</span>
+        </div>
+
+        <div class="select-card sr-shell xl-shell">
+          <div class="sr-head">
+            <div id="xl-tool-icon" class="tool-badge-lg c-excel" aria-hidden="true"></div>
+            <div class="sr-head-copy">
+              <p id="xl-tool-eyebrow" class="eyebrow">EXCEL STUDIO · BROWSER ENGINE</p>
+              <h1 id="xl-tool-title" class="stage-title">Excel Tool</h1>
+              <p id="xl-tool-desc" class="stage-desc"></p>
+            </div>
+            <div id="xl-rig-slot" class="sr-rig-slot" aria-hidden="true"></div>
+          </div>
+          <div id="excel-tool-root" class="xl-root"></div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -518,7 +689,7 @@
     </div>
   </div>
 
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=14"></script>
 </body>
 
 </html>
