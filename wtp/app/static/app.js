@@ -2706,6 +2706,123 @@
     });
   }
 
+  // Cloud / URL Import Modal (Google Drive share links, Dropbox share links, direct URLs)
+  const importModal = document.getElementById("import-modal");
+  const importModalTitle = document.getElementById("import-modal-title");
+  const importModalKicker = document.getElementById("import-modal-kicker");
+  const importModalDesc = document.getElementById("import-modal-desc");
+  const importModalNote = document.getElementById("import-modal-note");
+  const importModalForm = document.getElementById("import-modal-form");
+  const importUrlInput = document.getElementById("import-url-input");
+  const importModalError = document.getElementById("import-modal-error");
+  const importModalClose = document.getElementById("import-modal-close");
+  const importModalCancel = document.getElementById("import-modal-cancel");
+  const importModalSubmit = document.getElementById("import-modal-submit");
+  let importTarget = "tool"; // "qc" | "tool"
+
+  const IMPORT_COPY = {
+    gdrive: {
+      kicker: "GOOGLE DRIVE",
+      title: "Import from Google Drive",
+      desc: "Paste a shared Google Drive file link (set sharing to 'Anyone with the link').",
+      placeholder: "https://drive.google.com/file/d/.../view",
+      note: "Public share links work immediately. Private account browsing requires GOOGLE_DRIVE_API_KEY and GOOGLE_DRIVE_CLIENT_ID.",
+    },
+    dropbox: {
+      kicker: "DROPBOX",
+      title: "Import from Dropbox",
+      desc: "Paste a shared Dropbox file link and DocPress will download it automatically.",
+      placeholder: "https://www.dropbox.com/s/.../document.pdf?dl=0",
+      note: "Public share links work immediately. Native Dropbox Chooser requires DROPBOX_APP_KEY.",
+    },
+    url: {
+      kicker: "REMOTE URL",
+      title: "Import from URL",
+      desc: "Paste a direct http:// or https:// link to any supported PDF, Office doc, or image.",
+      placeholder: "https://example.com/document.pdf",
+      note: "Private/local network addresses are blocked for security. Max size follows your server upload limit.",
+    },
+  };
+
+  function openImportModal(src, target) {
+    if (!importModal) return;
+    importTarget = target || "tool";
+    const meta = IMPORT_COPY[src] || IMPORT_COPY.url;
+    importModalKicker.textContent = meta.kicker;
+    importModalTitle.textContent = meta.title;
+    importModalDesc.textContent = meta.desc;
+    importUrlInput.placeholder = meta.placeholder;
+    importModalNote.textContent = meta.note;
+    importUrlInput.value = "";
+    importModalError.textContent = "";
+    importModalError.hidden = true;
+    importModalSubmit.disabled = false;
+    importModalSubmit.textContent = "Import file";
+    importModal.hidden = false;
+    window.setTimeout(() => importUrlInput.focus(), 40);
+  }
+
+  function closeImportModal() {
+    if (importModal) importModal.hidden = true;
+  }
+
+  document.querySelectorAll(".import-src-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openImportModal(btn.getAttribute("data-import-src"), btn.getAttribute("data-import-target"));
+    });
+  });
+
+  if (importModalClose) importModalClose.addEventListener("click", closeImportModal);
+  if (importModalCancel) importModalCancel.addEventListener("click", closeImportModal);
+  if (importModal) {
+    importModal.addEventListener("click", (e) => {
+      if (e.target === importModal) closeImportModal();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !importModal.hidden) closeImportModal();
+    });
+  }
+
+  if (importModalForm) {
+    importModalForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const urlVal = importUrlInput.value.trim();
+      if (!urlVal) return;
+      importModalError.hidden = true;
+      importModalSubmit.disabled = true;
+      importModalSubmit.textContent = "Downloading…";
+
+      try {
+        const fd = new FormData();
+        fd.append("url", urlVal);
+        const res = await fetch("/api/tools/fetch-url", { method: "POST", body: fd });
+        if (!res.ok) {
+          let msg = `Could not import file (HTTP ${res.status}).`;
+          try {
+            const d = await res.json();
+            if (d && d.detail) msg = d.detail;
+          } catch { /* ignore */ }
+          importModalError.textContent = msg;
+          importModalError.hidden = false;
+          return;
+        }
+        const blob = await res.blob();
+        const fileName = parseFilename(res.headers.get("Content-Disposition"), "imported_file.pdf");
+        const fetchedFile = new File([blob], fileName, { type: blob.type || "application/octet-stream" });
+        closeImportModal();
+        if (importTarget === "qc") qcHandleFiles([fetchedFile]);
+        else await handleIncomingFiles([fetchedFile]);
+      } catch {
+        importModalError.textContent = "Could not reach the server to fetch that URL.";
+        importModalError.hidden = false;
+      } finally {
+        importModalSubmit.disabled = false;
+        importModalSubmit.textContent = "Import file";
+      }
+    });
+  }
+
   if (toolSections) {
     toolSections.addEventListener("pointermove", (e) => {
       const card = e.target.closest(".tool-card");

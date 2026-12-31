@@ -4228,6 +4228,7 @@ code {
   border-top: 1px dashed var(--rule-light);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
   gap: 12px;
 }
@@ -4237,8 +4238,11 @@ code {
   align-items: center;
   justify-content: center;
   gap: 9px;
-  min-width: 176px;
-  padding: 11px 20px;
+  min-width: 196px;
+  height: 44px;
+  padding: 0 22px;
+  margin: 0;
+  box-sizing: border-box;
   border: 1.5px solid var(--ink);
   background: var(--paper);
   color: var(--ink);
@@ -4249,14 +4253,17 @@ code {
   letter-spacing: 0.07em;
   text-decoration: none;
   line-height: 1;
+  vertical-align: middle;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .done-nav-again::before {
   content: "";
-  width: 10px;
-  height: 10px;
+  display: block;
+  flex-shrink: 0;
+  width: 11px;
+  height: 11px;
   border: 2px solid var(--accent);
   border-right-color: transparent;
   border-radius: 50%;
@@ -4265,8 +4272,10 @@ code {
 
 .done-nav-back::before {
   content: "";
-  width: 7px;
-  height: 7px;
+  display: block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
   border-left: 2px solid var(--accent);
   border-bottom: 2px solid var(--accent);
   transform: rotate(45deg);
@@ -4319,6 +4328,122 @@ code {
 
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Cloud / URL Import Buttons & Modal
+   ========================================================================== */
+.import-sources {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.select-drop-box .import-sources {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.import-src-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--rule-light);
+  background: var(--sheet);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.import-src-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+  transform: translateY(-2px);
+}
+
+.import-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(12, 11, 10, 0.72);
+}
+
+.import-modal-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 26px;
+  border: 1.5px solid var(--rule);
+  background: var(--sheet);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+.import-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.import-modal-head .eyebrow {
+  margin: 0;
+}
+
+.import-modal-close {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--rule-light);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.import-modal-close:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.import-modal-card h2 {
+  font-size: 1.5rem;
+  margin: 0 0 6px;
+}
+
+.import-modal-desc {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.import-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.import-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.import-modal-note {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule-light);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 /* ==========================================================================

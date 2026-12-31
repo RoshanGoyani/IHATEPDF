@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 import shutil
 import tempfile
 import zipfile
@@ -61,6 +62,7 @@ from app.extra_tools import (
     resize_pdf_pages,
     sanitize_pdf,
 )
+from app.url_import import fetch_remote_file
 from app.converter import ConversionError, convert_to_pdf, find_soffice
 from app.pdf_tools import (
     add_page_numbers,
@@ -385,6 +387,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             {
                 "status": "ok" if soffice else "degraded",
                 "libreoffice_available": bool(soffice),
+                "gdrive_configured": bool(os.getenv("GOOGLE_DRIVE_API_KEY", "").strip() and os.getenv("GOOGLE_DRIVE_CLIENT_ID", "").strip()),
+                "dropbox_configured": bool(os.getenv("DROPBOX_APP_KEY", "").strip()),
                 "allowed_extensions": sorted(ALLOWED_EXTENSIONS),
                 "excel_extensions": sorted(EXCEL_EXTENSIONS),
                 "powerpoint_extensions": sorted(PPT_EXTENSIONS),
@@ -1361,6 +1365,53 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             return out_path, f"{stem}_no_blanks.pdf", "application/pdf", {"X-Removed-Count": str(removed_count)}
 
         return await _run_job([file], allowed=PDF_EXTENSIONS, min_files=1, max_files=1, worker=worker)
+
+    @app.post("/api/tools/fetch-url")
+    async def fetch_url_tool(url: str = Form("")):
+        acquired = False
+        try:
+            await asyncio.wait_for(semaphore.acquire(), timeout=cfg.queue_wait_timeout_seconds)
+            acquired = True
+        except TimeoutError as exc:
+            raise HTTPException(status_code=503, detail="Server is busy. Please try again shortly.") from exc
+
+        job_dir: Path | None = None
+        cleanup_scheduled = False
+        try:
+            parent_dir = str(cfg.temp_dir) if cfg.temp_dir else None
+            if parent_dir:
+                Path(parent_dir).mkdir(parents=True, exist_ok=True)
+            job_dir = Path(tempfile.mkdtemp(prefix="wtp_", dir=parent_dir))
+            dest = job_dir / "fetched_file"
+            out_path, filename, content_type = await asyncio.to_thread(
+                fetch_remote_file,
+                url,
+                dest,
+                max_bytes=cfg.max_upload_bytes,
+                timeout_seconds=20.0,
+            )
+            ext = Path(filename).suffix or ".pdf"
+            cleanup_scheduled = True
+            return FileResponse(
+                path=out_path,
+                media_type=content_type or "application/octet-stream",
+                headers={
+                    "Content-Disposition": _content_disposition_attachment(filename, ext),
+                    "Cache-Control": "no-store",
+                },
+                background=BackgroundTask(_cleanup_and_release, job_dir, semaphore),
+            )
+        except FileValidationError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
+        except Exception as exc:
+            logger.exception("URL fetch failed")
+            raise HTTPException(status_code=400, detail="Could not download file from that URL.") from exc
+        finally:
+            if not cleanup_scheduled:
+                if job_dir is not None:
+                    shutil.rmtree(job_dir, ignore_errors=True)
+                if acquired:
+                    semaphore.release()
 
     return app
 
