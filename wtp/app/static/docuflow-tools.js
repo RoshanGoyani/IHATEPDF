@@ -152,11 +152,69 @@
       });
     };
 
+    const allowedExts = spec.accept.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+    const maxMb = () => Number(window.DOCPRESS_MAX_UPLOAD_MB) || 25;
+
+    const showErr = (msg, title = "Validation Error") => {
+      status.textContent = msg;
+      status.className = "it-status err";
+      window.DocPressToast?.error(msg, title);
+    };
+
+    const clearInvalid = (target) => {
+      if (!target) return;
+      target.classList.remove("is-invalid");
+      const next = target.nextElementSibling;
+      if (next && next.classList.contains("df-field-err")) next.remove();
+    };
+    const clearAllInvalid = () => {
+      wrap.querySelectorAll(".is-invalid").forEach((n) => n.classList.remove("is-invalid"));
+      wrap.querySelectorAll(".df-field-err").forEach((n) => n.remove());
+    };
+    const markInvalid = (target, msg, title = "Validation Error") => {
+      clearInvalid(target);
+      if (target) {
+        target.classList.add("is-invalid");
+        const errP = el("p", "df-field-err", msg);
+        target.insertAdjacentElement("afterend", errP);
+        if (typeof target.focus === "function") target.focus();
+      }
+      showErr(msg, title);
+    };
+
     const addFiles = (list) => {
+      clearInvalid(zone);
       if (!list.length) return;
-      files = spec.multiple ? files.concat(list).slice(0, spec.maxFiles || 40) : list.slice(0, 1);
+      const valid = [];
+      for (const f of list) {
+        const dot = f.name.lastIndexOf(".");
+        const ext = dot >= 0 ? f.name.slice(dot).toLowerCase() : "";
+        if (allowedExts.length && !allowedExts.includes(ext)) {
+          markInvalid(zone, `Unsupported file type "${ext || "unknown"}" for ${f.name}. Allowed: ${allowedExts.join(", ")}.`, "Invalid File Type");
+          continue;
+        }
+        if (f.size === 0) {
+          markInvalid(zone, `"${f.name}" is empty (0 bytes). Please choose a valid file.`, "Empty File");
+          continue;
+        }
+        if (f.size > maxMb() * 1024 * 1024) {
+          markInvalid(zone, `"${f.name}" is too large (${(f.size / (1024 * 1024)).toFixed(1)} MB). Max allowed: ${maxMb()} MB.`, "File Too Large");
+          continue;
+        }
+        valid.push(f);
+      }
+      if (!valid.length) return;
+      const maxCount = spec.maxFiles || 40;
+      const next = spec.multiple ? files.concat(valid) : valid.slice(0, 1);
+      if (next.length > maxCount) {
+        showErr(`You can upload up to ${maxCount} file(s) at a time.`, "Too Many Files");
+        files = next.slice(0, maxCount);
+      } else {
+        files = next;
+        status.textContent = "";
+        status.className = "it-status";
+      }
       renderFiles();
-      status.textContent = "";
       jsonOut.hidden = true;
     };
 
@@ -175,11 +233,13 @@
       pasteArea = el("textarea", "it-input tt-textarea");
       pasteArea.rows = 6;
       pasteArea.placeholder = spec.pastePlaceholder || "Or paste text here…";
+      pasteArea.addEventListener("input", () => clearInvalid(pasteArea));
     }
 
     // Options row
     const optsBox = el("div", "xl-opts-box");
     const fieldGetters = [];
+    const fieldInputs = {};
     (spec.fields || []).forEach((f) => {
       const box = el("div", "it-field xl-field");
       if (f.type === "checkbox") {
@@ -190,13 +250,16 @@
         lbl.appendChild(chk);
         lbl.appendChild(el("span", "", f.label));
         box.appendChild(lbl);
+        fieldInputs[f.name] = chk;
         fieldGetters.push(() => [f.name, String(chk.checked)]);
       } else if (f.type === "textarea") {
         box.appendChild(el("label", "opt-label", f.label));
         const ta = el("textarea", "it-input tt-textarea");
         ta.rows = 4;
         ta.value = String(f.value ?? "");
+        ta.addEventListener("input", () => clearInvalid(ta));
         box.appendChild(ta);
+        fieldInputs[f.name] = ta;
         fieldGetters.push(() => [f.name, ta.value]);
       } else if (f.type === "select") {
         box.appendChild(el("label", "opt-label", f.label));
@@ -205,7 +268,9 @@
           const o = document.createElement("option"); o.value = v; o.textContent = l; sel.appendChild(o);
         });
         sel.value = f.value;
+        sel.addEventListener("change", () => clearInvalid(sel));
         box.appendChild(sel);
+        fieldInputs[f.name] = sel;
         fieldGetters.push(() => [f.name, sel.value]);
       } else {
         box.appendChild(el("label", "opt-label", f.label));
@@ -214,7 +279,9 @@
         inp.value = String(f.value ?? "");
         if (f.min !== undefined) inp.min = String(f.min);
         if (f.max !== undefined) inp.max = String(f.max);
+        inp.addEventListener("input", () => clearInvalid(inp));
         box.appendChild(inp);
+        fieldInputs[f.name] = inp;
         fieldGetters.push(() => [f.name, inp.value]);
       }
       optsBox.appendChild(box);
@@ -237,16 +304,77 @@
     actionRow.appendChild(clearBtn);
 
     runBtn.addEventListener("click", async () => {
+      clearAllInvalid();
       const hasPaste = pasteArea && pasteArea.value.trim().length > 0;
       const minF = spec.minFiles || 1;
       if (!hasPaste && files.length < minF) {
-        status.textContent = spec.pasteField
-          ? "Please upload a file or paste content first."
+        const msg = spec.pasteField
+          ? "Please upload a file or enter text before continuing."
           : minF > 1
-            ? `Please select at least ${minF} files.`
+            ? `Please select at least ${minF} files first.`
             : "Please select a file first.";
-        status.className = "it-status";
+        markInvalid(pasteArea && !files.length ? pasteArea : zone, msg, "Missing Data");
         return;
+      }
+
+      // Field-level validation with red highlight on exact input
+      const collected = fieldGetters.map((g) => g());
+      for (const [k, v] of collected) {
+        const target = fieldInputs[k];
+        if (k === "owner_password" && !String(v).trim()) {
+          return markInvalid(target, "Please enter an owner password to set PDF permissions.", "Password Required");
+        }
+        if (k === "text" && toolId === "word-watermark" && !String(v).trim()) {
+          return markInvalid(target, "Please enter watermark text.", "Missing Watermark");
+        }
+        if ((k === "page_ranges" || k === "order_spec") && (toolId === "ppt-remove-slides" || toolId === "ppt-reorder") && !String(v).trim()) {
+          return markInvalid(target, "Please enter slide numbers (e.g. 1, 2).", "Missing Slide Numbers");
+        }
+        if ((k === "page_ranges" || k === "order_spec") && String(v).trim()) {
+          if (!/^[\d,\s-]+$/.test(String(v).trim())) {
+            return markInvalid(target, "Use only numbers, commas, and hyphens (e.g. 1, 3-5).", "Invalid Page Range");
+          }
+        }
+        if (k === "bookmarks_text" && !String(v).trim()) {
+          return markInvalid(target, "Please add at least one bookmark line (level | Title | page).", "Missing Bookmarks");
+        }
+        if (k === "values_json") {
+          if (!String(v).trim()) return markInvalid(target, 'Please enter JSON values like {"name": "Alice"}.', "Missing JSON");
+          try {
+            const parsed = JSON.parse(String(v));
+            if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+              return markInvalid(target, 'Template values must be a JSON object like {"name": "Alice"}.', "Invalid JSON");
+            }
+          } catch (err) {
+            return markInvalid(target, `Invalid template JSON: ${err.message}`, "Invalid JSON");
+          }
+        }
+        if (k === "bookmarks_text" && String(v).trim()) {
+          const bad = String(v).split("\n").map((l) => l.trim()).filter(Boolean).find((l) => {
+            const parts = l.split("|").map((p) => p.trim());
+            return parts.length < 2 || parts.length > 3 || !/^\d+$/.test(parts[parts.length - 1]);
+          });
+          if (bad) {
+            return markInvalid(target, `Invalid bookmark line: "${bad}". Use: level | Title | page`, "Invalid Bookmark");
+          }
+        }
+        const fMeta = (spec.fields || []).find((fm) => fm.name === k);
+        if (fMeta && fMeta.type === "number") {
+          const num = Number(v);
+          if (!String(v).trim() || !Number.isFinite(num)) return markInvalid(target, `${fMeta.label} must be a valid number.`);
+          if (fMeta.min !== undefined && num < fMeta.min) return markInvalid(target, `${fMeta.label} must be at least ${fMeta.min}.`);
+          if (fMeta.max !== undefined && num > fMeta.max) return markInvalid(target, `${fMeta.label} must be at most ${fMeta.max}.`);
+        }
+      }
+      if (hasPaste && spec.pasteField === "json_content") {
+        try { JSON.parse(pasteArea.value); }
+        catch (err) { return markInvalid(pasteArea, `Invalid JSON: ${err.message}`, "Invalid JSON"); }
+      }
+      if (hasPaste && spec.pasteField === "xml_content") {
+        const xmlDoc = new DOMParser().parseFromString(pasteArea.value, "application/xml");
+        if (xmlDoc.querySelector("parsererror")) {
+          return markInvalid(pasteArea, "Invalid XML syntax. Please check opening and closing tags.", "Invalid XML");
+        }
       }
 
       const fd = new FormData();
@@ -256,19 +384,19 @@
         fd.append("file", files[0]);
       }
       if (hasPaste) fd.append(spec.pasteField, pasteArea.value);
-      fieldGetters.forEach((g) => { const [k, v] = g(); fd.append(k, v); });
+      collected.forEach(([k, v]) => fd.append(k, v));
 
       runBtn.disabled = true;
       const origLabel = runBtn.textContent;
       runBtn.textContent = "Processing…";
-      status.textContent = "Processing on server…";
+      status.textContent = "Processing…";
       status.className = "it-status";
       jsonOut.hidden = true;
 
       try {
         const res = await fetch(spec.endpoint, { method: "POST", body: fd });
         if (!res.ok) {
-          let msg = `Request failed (${res.status})`;
+          let msg = `Request failed (${res.status}).`;
           try {
             const err = await res.json();
             if (err.detail) msg = String(err.detail);
@@ -281,16 +409,22 @@
           jsonOut.hidden = false;
           status.textContent = "Inspection complete.";
           status.className = "it-status ok";
+          window.DocPressToast?.success("Inspection complete.", "Success");
         } else {
           const blob = await res.blob();
           const fname = parseFilename(res.headers.get("content-disposition"), "output");
           downloadBlob(blob, fname);
-          status.textContent = `Downloaded ${fname} (${(blob.size / 1024).toFixed(1)} KB).`;
+          const msg = `Downloaded ${fname} (${(blob.size / 1024).toFixed(1)} KB).`;
+          status.textContent = msg;
           status.className = "it-status ok";
+          window.DocPressToast?.success(msg, "Success");
         }
       } catch (e) {
-        status.textContent = e.message || "Processing failed.";
-        status.className = "it-status";
+        const isNet = e instanceof TypeError;
+        const msg = isNet
+          ? "Cannot reach the server. Check your connection and try again."
+          : (e.message || "Processing failed.");
+        showErr(msg, "Failed");
       } finally {
         runBtn.disabled = false;
         runBtn.textContent = origLabel;

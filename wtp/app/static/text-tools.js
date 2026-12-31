@@ -24,7 +24,27 @@
     ta.rows = rows;
     ta.placeholder = placeholder;
     ta.spellcheck = false;
+    ta.addEventListener("input", () => clearInvalid(ta));
     return ta;
+  }
+
+  function clearInvalid(field) {
+    if (!field || !field.classList) return;
+    field.classList.remove("is-invalid");
+    const next = field.nextElementSibling;
+    if (next && next.classList && next.classList.contains("df-field-err")) next.remove();
+  }
+
+  function requireText(field, msg, statusEl) {
+    clearInvalid(field);
+    if (field.value.trim()) return true;
+    field.classList.add("is-invalid");
+    const p = el("p", "df-field-err", msg);
+    if (field.insertAdjacentElement) field.insertAdjacentElement("afterend", p);
+    if (typeof field.focus === "function") field.focus();
+    if (statusEl) { statusEl.textContent = msg; statusEl.className = "it-status err"; }
+    window.DocPressToast?.error(msg, "Missing Data");
+    return false;
   }
 
   function makeSelect(options, value, onChange) {
@@ -60,9 +80,11 @@
       const orig = btn.textContent;
       btn.textContent = "Copied!";
       if (status) { status.textContent = "Copied to clipboard."; status.className = "it-status ok"; }
+      window.DocPressToast?.success("Copied to clipboard.", "Copied");
       setTimeout(() => { btn.textContent = orig; }, 1200);
     }).catch(() => {
-      if (status) status.textContent = "Could not access clipboard.";
+      if (status) { status.textContent = "Could not access clipboard."; status.className = "it-status err"; }
+      window.DocPressToast?.error("Could not access clipboard.", "Copy Failed");
     });
   }
 
@@ -469,6 +491,7 @@
       const ta = makeTextarea("Enter text to convert case…", 9);
       const row = el("div", "it-chip-row");
       const apply = (fn, name) => {
+        if (!requireText(ta, "Please enter text before converting case.", status)) return;
         ta.value = fn(ta.value);
         status.textContent = `Converted to ${name}.`;
         status.className = "it-status ok";
@@ -506,6 +529,7 @@
       opts.appendChild(nc.wrap); opts.appendChild(tr.wrap); opts.appendChild(so.wrap);
       const bar = el("div", "tt-actions");
       bar.appendChild(makeBtn("Remove duplicates", "btn-action-red tt-primary", () => {
+        if (!requireText(ta, "Please enter at least one line first.", status)) return;
         const lines = ta.value.replace(/\r\n/g, "\n").split("\n");
         const seen = new Set();
         const out = [];
@@ -537,6 +561,7 @@
       [trimLines, collapse, dropBlank, tabs].forEach((c) => opts.appendChild(c.wrap));
       const bar = el("div", "tt-actions");
       bar.appendChild(makeBtn("Clean whitespace", "btn-action-red tt-primary", () => {
+        if (!requireText(ta, "Please enter text to clean first.", status)) return;
         const before = ta.value.length;
         let lines = ta.value.replace(/\r\n/g, "\n").split("\n");
         lines = lines.map((l) => {
@@ -564,6 +589,8 @@
       cols.appendChild(a); cols.appendChild(b);
       const out = el("div", "tt-diff-out");
       const compare = () => {
+        if (!requireText(a, "Please enter original text.", status)) return;
+        if (!requireText(b, "Please enter updated text.", status)) return;
         const la = a.value.replace(/\r\n/g, "\n").split("\n");
         const lb = b.value.replace(/\r\n/g, "\n").split("\n");
         out.textContent = "";
@@ -613,15 +640,23 @@
       const ta = makeTextarea('{"hello":"docpress","items":[3,1,2]}', 11);
       const sortKeys = (v) => Array.isArray(v) ? v.map(sortKeys) : (v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys(v[k])])) : v);
       const runFmt = (indent, doSort) => {
+        if (!ta.value.trim()) {
+          status.textContent = "Please paste JSON first.";
+          status.className = "it-status err";
+          window.DocPressToast?.error("Please paste JSON first.", "Empty Input");
+          return;
+        }
         try {
           let obj = JSON.parse(ta.value);
           if (doSort) obj = sortKeys(obj);
           ta.value = JSON.stringify(obj, null, indent);
           status.textContent = `Valid JSON (${ta.value.length} chars).`;
           status.className = "it-status ok";
+          window.DocPressToast?.success("Valid JSON formatted.", "Success");
         } catch (e) {
           status.textContent = `Invalid JSON: ${e.message}`;
-          status.className = "it-status";
+          status.className = "it-status err";
+          window.DocPressToast?.error(`Invalid JSON: ${e.message}`, "Validation Failed");
         }
       };
       const bar = el("div", "tt-actions");
@@ -641,12 +676,14 @@
       const ta = makeTextarea("<root><item id='1'>Hello</item><item id='2'>DocPress</item></root>", 11);
       const bar = el("div", "tt-actions");
       bar.appendChild(makeBtn("Format XML", "btn-action-red tt-primary", () => {
-        try { ta.value = formatXml(ta.value, "  "); status.textContent = "Valid XML formatted."; status.className = "it-status ok"; }
-        catch (e) { status.textContent = e.message; status.className = "it-status"; }
+        if (!ta.value.trim()) { status.textContent = "Please paste XML first."; status.className = "it-status err"; window.DocPressToast?.error("Please paste XML first.", "Empty Input"); return; }
+        try { ta.value = formatXml(ta.value, "  "); status.textContent = "Valid XML formatted."; status.className = "it-status ok"; window.DocPressToast?.success("XML formatted.", "Success"); }
+        catch (e) { status.textContent = e.message; status.className = "it-status err"; window.DocPressToast?.error(e.message, "Invalid XML"); }
       }));
       bar.appendChild(makeBtn("Minify XML", "it-chip", () => {
-        try { ta.value = formatXml(ta.value, ""); status.textContent = "Valid XML minified."; status.className = "it-status ok"; }
-        catch (e) { status.textContent = e.message; status.className = "it-status"; }
+        if (!ta.value.trim()) { status.textContent = "Please paste XML first."; status.className = "it-status err"; window.DocPressToast?.error("Please paste XML first.", "Empty Input"); return; }
+        try { ta.value = formatXml(ta.value, ""); status.textContent = "Valid XML minified."; status.className = "it-status ok"; window.DocPressToast?.success("XML minified.", "Success"); }
+        catch (e) { status.textContent = e.message; status.className = "it-status err"; window.DocPressToast?.error(e.message, "Invalid XML"); }
       }));
       bar.appendChild(makeBtn("Copy", "it-chip", function () { copyText(ta.value, this, status); }));
       bar.appendChild(makeBtn("Download .xml", "it-chip", () => downloadText(ta.value, "formatted.xml", "application/xml")));
@@ -664,6 +701,7 @@
       let lastExt = "csv";
       const bar = el("div", "tt-actions");
       bar.appendChild(makeBtn("JSON → CSV", "btn-action-red tt-primary", () => {
+        if (!inp.value.trim()) { status.textContent = "Please paste JSON first."; status.className = "it-status err"; window.DocPressToast?.error("Please paste JSON first.", "Empty Input"); return; }
         try {
           const parsed = JSON.parse(inp.value);
           const arr = Array.isArray(parsed) ? parsed : [parsed];
@@ -673,16 +711,19 @@
           out.value = lines.join("\n");
           lastExt = "csv";
           status.textContent = `Converted ${arr.length} objects to CSV.`; status.className = "it-status ok";
-        } catch (e) { status.textContent = `JSON error: ${e.message}`; status.className = "it-status"; }
+          window.DocPressToast?.success(`Converted ${arr.length} objects to CSV.`, "Success");
+        } catch (e) { status.textContent = `JSON error: ${e.message}`; status.className = "it-status err"; window.DocPressToast?.error(`JSON error: ${e.message}`, "Invalid JSON"); }
       }));
       bar.appendChild(makeBtn("CSV → JSON", "btn-action-red tt-primary", () => {
+        if (!inp.value.trim()) { status.textContent = "Please paste CSV first."; status.className = "it-status err"; window.DocPressToast?.error("Please paste CSV first.", "Empty Input"); return; }
         const rows = parseCsv(inp.value);
-        if (rows.length < 2) { status.textContent = "Need header row + at least 1 data row."; return; }
+        if (rows.length < 2) { status.textContent = "Need header row + at least 1 data row."; status.className = "it-status err"; window.DocPressToast?.error("Need header row + at least 1 data row.", "Invalid CSV"); return; }
         const [head, ...body] = rows;
         const arr = body.map((r) => Object.fromEntries(head.map((k, i) => [k || `col${i + 1}`, r[i] ?? ""])));
         out.value = JSON.stringify(arr, null, 2);
         lastExt = "json";
         status.textContent = `Converted ${arr.length} CSV rows to JSON.`; status.className = "it-status ok";
+        window.DocPressToast?.success(`Converted ${arr.length} CSV rows to JSON.`, "Success");
       }));
       bar.appendChild(makeBtn("Copy", "it-chip", function () { copyText(out.value, this, status); }));
       bar.appendChild(makeBtn("Download", "it-chip", () => downloadText(out.value, `converted.${lastExt}`)));
@@ -721,18 +762,20 @@
       const cols = el("div", "it-grid-2"); cols.appendChild(inp); cols.appendChild(out);
       const bar = el("div", "tt-actions");
       bar.appendChild(makeBtn("Encode Base64", "btn-action-red tt-primary", () => {
+        if (!requireText(inp, "Please enter text to encode.", status)) return;
         const bytes = new TextEncoder().encode(inp.value);
         let bin = ""; bytes.forEach((b) => { bin += String.fromCharCode(b); });
         out.value = btoa(bin);
         status.textContent = `Encoded ${bytes.length} bytes.`; status.className = "it-status ok";
       }));
       bar.appendChild(makeBtn("Decode Base64", "btn-action-red tt-primary", () => {
+        if (!requireText(inp, "Please paste a Base64 string to decode.", status)) return;
         try {
           const bin = atob(inp.value.trim());
           const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
           out.value = new TextDecoder().decode(bytes);
           status.textContent = `Decoded ${bytes.length} bytes.`; status.className = "it-status ok";
-        } catch { status.textContent = "Invalid Base64 string."; status.className = "it-status"; }
+        } catch { status.textContent = "Invalid Base64 string."; status.className = "it-status err"; window.DocPressToast?.error("Invalid Base64 string.", "Decode Failed"); }
       }));
       bar.appendChild(makeBtn("Copy", "it-chip", function () { copyText(out.value, this, status); }));
       wrap.appendChild(cols); wrap.appendChild(bar); wrap.appendChild(status);
@@ -747,14 +790,17 @@
       const cols = el("div", "it-grid-2"); cols.appendChild(inp); cols.appendChild(out);
       const bar = el("div", "tt-actions");
       bar.appendChild(makeBtn("Encode component", "btn-action-red tt-primary", () => {
+        if (!requireText(inp, "Please enter text or a URL first.", status)) return;
         out.value = encodeURIComponent(inp.value); status.textContent = "URL component encoded."; status.className = "it-status ok";
       }));
       bar.appendChild(makeBtn("Encode full URL", "it-chip", () => {
+        if (!requireText(inp, "Please enter a URL first.", status)) return;
         out.value = encodeURI(inp.value); status.textContent = "Full URL encoded."; status.className = "it-status ok";
       }));
       bar.appendChild(makeBtn("Decode", "btn-action-red tt-primary", () => {
+        if (!requireText(inp, "Please paste an encoded URL first.", status)) return;
         try { out.value = decodeURIComponent(inp.value); status.textContent = "Decoded."; status.className = "it-status ok"; }
-        catch { status.textContent = "Malformed percent-encoding."; status.className = "it-status"; }
+        catch { status.textContent = "Malformed percent-encoding."; status.className = "it-status err"; window.DocPressToast?.error("Malformed percent-encoding.", "Decode Failed"); }
       }));
       bar.appendChild(makeBtn("Copy", "it-chip", function () { copyText(out.value, this, status); }));
       wrap.appendChild(cols); wrap.appendChild(bar); wrap.appendChild(status);
@@ -769,11 +815,13 @@
       const cols = el("div", "it-grid-2"); cols.appendChild(inp); cols.appendChild(out);
       const bar = el("div", "tt-actions");
       bar.appendChild(makeBtn("Convert to HTML", "btn-action-red tt-primary", () => {
+        if (!requireText(inp, "Please enter text to convert first.", status)) return;
         const paras = inp.value.replace(/\r\n/g, "\n").split(/\n\s*\n/).filter((p) => p.trim());
         out.value = paras.map((p) => `<p>${escHtml(p.trim()).replace(/\n/g, "<br>\n")}</p>`).join("\n\n");
         status.textContent = `Wrapped ${paras.length} paragraphs.`; status.className = "it-status ok";
       }));
       bar.appendChild(makeBtn("Escape entities only", "it-chip", () => {
+        if (!requireText(inp, "Please enter text to escape first.", status)) return;
         out.value = escHtml(inp.value); status.textContent = "HTML entities escaped."; status.className = "it-status ok";
       }));
       bar.appendChild(makeBtn("Copy", "it-chip", function () { copyText(out.value, this, status); }));
@@ -819,12 +867,12 @@
           }
           status.textContent = `Barcode ready (${cv.width}×${cv.height} px).`;
           status.className = "it-status ok";
-        } catch (e) { status.textContent = e.message; status.className = "it-status"; }
+        } catch (e) { status.textContent = e.message; status.className = "it-status err"; window.DocPressToast?.error(e.message, "Failed"); }
       };
       inp.addEventListener("input", draw);
       const bar = el("div", "tt-actions");
       bar.appendChild(makeBtn("Download PNG", "btn-action-red tt-primary", () => {
-        cv.toBlob((b) => { if (b) downloadBlob(b, `barcode-${inp.value.trim() || "code"}.png`); }, "image/png");
+        cv.toBlob((b) => { if (b) { downloadBlob(b, `barcode-${inp.value.trim() || "code"}.png`); window.DocPressToast?.success("Barcode PNG downloaded.", "Success"); } }, "image/png");
       }));
       wrap.appendChild(inp);
       wrap.appendChild(showText.wrap);
@@ -867,7 +915,7 @@
           }
           status.textContent = `QR code ready (${n}×${n} modules, ${cv.width} px).`;
           status.className = "it-status ok";
-        } catch (e) { status.textContent = e.message; status.className = "it-status"; }
+        } catch (e) { status.textContent = e.message; status.className = "it-status err"; window.DocPressToast?.error(e.message, "Failed"); }
       };
       inp.addEventListener("input", draw);
       const top = el("div", "it-grid-2");
@@ -875,7 +923,7 @@
       top.appendChild(sizeSel);
       const bar = el("div", "tt-actions");
       bar.appendChild(makeBtn("Download PNG", "btn-action-red tt-primary", () => {
-        cv.toBlob((b) => { if (b) downloadBlob(b, "qrcode.png"); }, "image/png");
+        cv.toBlob((b) => { if (b) { downloadBlob(b, "qrcode.png"); window.DocPressToast?.success("QR code PNG downloaded.", "Success"); } }, "image/png");
       }));
       wrap.appendChild(top);
       wrap.appendChild(cv);

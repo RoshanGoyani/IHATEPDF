@@ -857,6 +857,7 @@
             return `'${s.replace(/'/g, "''")}'`;
           };
           const tbl = qName(cleanText(tIn.value) || "my_table");
+          if (!cleanText(tIn.value)) return setMsg("Please enter a table name.", false, true);
           const lines = body.map((r) => `INSERT INTO ${tbl} (${cols}) VALUES (${r.map(valSql).join(", ")});`);
           triggerDownload(`${lines.join("\n")}\n`, `${f.base}.sql`, "text/sql;charset=utf-8");
           setMsg(`Wrote ${lines.length} INSERT statements. Create the table first.`, true);
@@ -885,12 +886,14 @@
     let sort = null;
     let extraMsg = "";
 
-    const setMsg = (t, isOk = false) => {
+    const setMsg = (t, isOk = false, isErr = false) => {
       extraMsg = t;
       if (statusLine) {
         statusLine.textContent = t;
-        statusLine.className = `it-status xl-status${isOk ? " ok" : ""}`;
+        statusLine.className = `it-status xl-status${isOk ? " ok" : isErr ? " err" : ""}`;
       }
+      if (isOk && t) window.DocPressToast?.success(t, "Success");
+      if (isErr && t) window.DocPressToast?.error(t, "Failed");
     };
     const getFiles = () => files;
     const getSort = () => sort;
@@ -940,10 +943,12 @@
           const mime = type === "csv" ? "text/csv;charset=utf-8" : type === "json" ? "application/json" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
           triggerDownload(data, `${base}.${type}`, mime);
           statusLine.textContent = `Saved ${base}.${type}.`;
-          statusLine.className = "it-status ok";
+          statusLine.className = "it-status xl-status ok";
+          window.DocPressToast?.success(`Saved ${base}.${type}.`, "Download Complete");
         } catch {
           statusLine.textContent = "Could not create the file. It may be too large for Excel.";
-          statusLine.className = "it-status";
+          statusLine.className = "it-status xl-status err";
+          window.DocPressToast?.error("Could not create the file. It may be too large for Excel.", "Export Failed");
         }
       });
       saveBar.appendChild(b);
@@ -1069,11 +1074,34 @@
 
     async function handleFiles(list) {
       if (!list.length) return;
+      const allowed = ACCEPT.split(",").map((s) => s.trim().toLowerCase());
+      const valid = [];
+      for (const f of list) {
+        const dot = f.name.lastIndexOf(".");
+        const ext = dot >= 0 ? f.name.slice(dot).toLowerCase() : "";
+        if (!allowed.includes(ext)) {
+          const msg = `Unsupported file "${f.name}". Use CSV, TSV, TXT, XLSX, XLS, XLSM, or ODS.`;
+          statusLine.textContent = msg;
+          statusLine.className = "it-status xl-status err";
+          window.DocPressToast?.error(msg, "Invalid File Type");
+          continue;
+        }
+        if (f.size === 0) {
+          const msg = `"${f.name}" is empty (0 bytes).`;
+          statusLine.textContent = msg;
+          statusLine.className = "it-status xl-status err";
+          window.DocPressToast?.error(msg, "Empty File");
+          continue;
+        }
+        valid.push(f);
+      }
+      if (!valid.length) return;
       statusLine.textContent = "Reading spreadsheet…";
+      statusLine.className = "it-status xl-status";
       work.hidden = false;
       drop.zone.hidden = true;
       try {
-        const slice = spec.multi ? list : list.slice(0, spec.need || 1);
+        const slice = spec.multi ? valid : valid.slice(0, spec.need || 1);
         const read = await Promise.all(slice.map(readSpreadsheetFile));
         files = spec.multi
           ? files.concat(read)
@@ -1083,6 +1111,8 @@
         syncLoaded();
       } catch {
         statusLine.textContent = "Could not read that file. It may be damaged or password protected.";
+        statusLine.className = "it-status xl-status err";
+        window.DocPressToast?.error("Could not read that file. It may be damaged or password protected.", "Read Failed");
         if (!files.length) {
           drop.zone.hidden = false;
           work.hidden = true;

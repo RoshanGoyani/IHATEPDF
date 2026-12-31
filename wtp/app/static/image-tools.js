@@ -53,6 +53,7 @@
     a.click();
     a.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+    window.DocPressToast?.success(`Saved ${filename} (${formatBytes(blob.size)}).`, "Download Complete");
   }
 
   function canClipboardCopy() {
@@ -217,8 +218,17 @@
     drop.appendChild(fmts);
 
     const emit = (fl) => {
-      const imgs = Array.from(fl || []).filter((f) => f.type.startsWith("image/"));
-      if (imgs.length) onFiles(multiple ? imgs : [imgs[0]]);
+      const all = Array.from(fl || []);
+      if (!all.length) return;
+      const imgs = all.filter((f) => f.type.startsWith("image/") && f.size > 0);
+      if (!imgs.length) {
+        window.DocPressToast?.error("Please choose a valid non-empty image file (PNG, JPG, WebP, BMP).", "Invalid Image");
+        return;
+      }
+      if (imgs.length < all.length) {
+        window.DocPressToast?.info("Some non-image or empty files were skipped.", "Files Filtered");
+      }
+      onFiles(multiple ? imgs : [imgs[0]]);
     };
     input.addEventListener("change", (e) => { emit(e.target.files); e.target.value = ""; });
     ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));

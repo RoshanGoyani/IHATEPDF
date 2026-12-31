@@ -1163,7 +1163,7 @@
     if (docuflowScriptPromise) return docuflowScriptPromise;
     docuflowScriptPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/static/docuflow-tools.js?v=2";
+      s.src = "/static/docuflow-tools.js?v=5";
       s.async = true;
       s.onload = () => resolve();
       s.onerror = () => { docuflowScriptPromise = null; reject(new Error("Could not load tool engine.")); };
@@ -1178,7 +1178,7 @@
     if (textToolsScriptPromise) return textToolsScriptPromise;
     textToolsScriptPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/static/text-tools.js?v=2";
+      s.src = "/static/text-tools.js?v=5";
       s.async = true;
       s.onload = () => resolve();
       s.onerror = () => { textToolsScriptPromise = null; reject(new Error("Could not load text tools engine.")); };
@@ -1194,7 +1194,7 @@
     if (excelToolsScriptPromise) return excelToolsScriptPromise;
     excelToolsScriptPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/static/excel-tools.js?v=2";
+      s.src = "/static/excel-tools.js?v=4";
       s.async = true;
       s.onload = () => resolve();
       s.onerror = () => {
@@ -1213,7 +1213,7 @@
     if (imageToolsScriptPromise) return imageToolsScriptPromise;
     imageToolsScriptPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/static/image-tools.js?v=13";
+      s.src = "/static/image-tools.js?v=15";
       s.async = true;
       s.onload = () => resolve();
       s.onerror = () => {
@@ -1439,9 +1439,65 @@
     }
   }
 
+  function showToast(type, message, title) {
+    if (!message) return;
+    const stack = document.getElementById("toast-stack");
+    if (!stack) return;
+    const kind = type === "error" ? "error" : type === "success" ? "success" : "info";
+    const card = document.createElement("div");
+    card.className = `dp-toast is-${kind}`;
+    card.setAttribute("role", kind === "error" ? "alert" : "status");
+
+    const icon = document.createElement("span");
+    icon.className = "dp-toast-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = kind === "success" ? "✓" : kind === "error" ? "!" : "i";
+
+    const body = document.createElement("div");
+    body.className = "dp-toast-body";
+    const heading = document.createElement("p");
+    heading.className = "dp-toast-title";
+    heading.textContent = title || (kind === "success" ? "Success" : kind === "error" ? "Failed" : "Notice");
+    const msg = document.createElement("p");
+    msg.className = "dp-toast-msg";
+    msg.textContent = String(message);
+    body.appendChild(heading);
+    body.appendChild(msg);
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "dp-toast-close";
+    closeBtn.setAttribute("aria-label", "Dismiss notification");
+    closeBtn.textContent = "×";
+
+    let timer = 0;
+    const dismiss = () => {
+      if (timer) { window.clearTimeout(timer); timer = 0; }
+      card.classList.add("is-leaving");
+      window.setTimeout(() => card.remove(), 190);
+    };
+    closeBtn.addEventListener("click", dismiss);
+
+    card.appendChild(icon);
+    card.appendChild(body);
+    card.appendChild(closeBtn);
+    stack.appendChild(card);
+
+    // Keep stack tidy (max 4 visible)
+    while (stack.children.length > 4) stack.removeChild(stack.firstElementChild);
+    timer = window.setTimeout(dismiss, kind === "error" ? 6500 : 4200);
+  }
+
+  window.DocPressToast = {
+    success: (msg, title) => showToast("success", msg, title),
+    error: (msg, title) => showToast("error", msg, title),
+    info: (msg, title) => showToast("info", msg, title),
+  };
+
   function showError(el, msg) {
     el.textContent = msg;
     el.hidden = !msg;
+    if (msg) showToast("error", msg, "Failed");
   }
 
   function updateNavSuiteCounts() {
@@ -2849,6 +2905,7 @@
 
     if (activeTool.id === "compare-pdf") {
       doneTitle.textContent = data.identical ? "PDFs are identical" : `Found changes on ${data.changed_pages} page(s)`;
+      showToast("success", doneTitle.textContent, "Compare PDF — Success");
       doneFilename.textContent = `${selectedFiles[0].file.name} vs ${selectedFiles[1].file.name}`;
       doneChips.appendChild(makeChip(`File A: ${data.pages_a} p.`));
       doneChips.appendChild(makeChip(`File B: ${data.pages_b} p.`));
@@ -2917,6 +2974,7 @@
       doneActions.hidden = false;
       doneTitle.textContent = `${activeTool.title} complete!`;
       doneFilename.textContent = outName;
+      showToast("success", `${outName} is ready to download.`, `${activeTool.title} — Success`);
       doneDownloadBtn.href = currentResultUrl;
       doneDownloadBtn.download = outName;
       doneDownloadLabel.textContent = isPdf ? "Download PDF" : `Download ${getExt(outName).toUpperCase().slice(1) || "file"}`;
@@ -3128,6 +3186,7 @@
       const data = await res.json();
       if (typeof data.max_upload_mb === "number") {
         maxUploadMb = data.max_upload_mb;
+        window.DOCPRESS_MAX_UPLOAD_MB = maxUploadMb;
         const maxPillEl = document.getElementById("qc-max-size-pill");
         if (maxPillEl) maxPillEl.textContent = `Max ${maxUploadMb} MB / file`;
         const faqMaxEl = document.getElementById("faq-max-mb");
@@ -3296,6 +3355,7 @@
     if (!qcError || !qcErrorText) return;
     qcErrorText.textContent = msg;
     qcError.hidden = !msg;
+    if (msg) showToast("error", msg, "Compression Failed");
   }
 
   function qcSyncCardState() {
