@@ -79,92 +79,40 @@
   --accent-tint: #13291e;
 }
 
-/* Office Studio Suite — crisp indigo/purple accent theme */
-[data-suite="office"] {
-  --accent: #5b3fd9;
-  --accent-hover: #472db8;
-  --accent-tint: #eeeafd;
-}
-
-[data-theme="dark"][data-suite="office"],
-[data-theme="dark"] [data-suite="office"] {
-  --accent: #8b75ff;
-  --accent-hover: #a594ff;
-  --accent-tint: #201a38;
-}
-
-/* Text & Dev Studio Suite — crisp amber/gold accent theme */
-[data-suite="text"] {
-  --accent: #b45309;
-  --accent-hover: #92400e;
-  --accent-tint: #fef3e2;
-}
-
-[data-theme="dark"][data-suite="text"],
-[data-theme="dark"] [data-suite="text"] {
-  --accent: #f59e0b;
-  --accent-hover: #fbbf24;
-  --accent-tint: #2d200d;
-}
-
-/* Prevent first-paint flash of the Press home page when refreshing any suite or #/tool */
+/* Prevent first-paint flash of the Press home page when refreshing #pdf, #image, #excel, or #/tool */
 html[data-boot-view="pdf"] #press-hero,
 html[data-boot-view="pdf"] #how-it-works,
 html[data-boot-view="pdf"] #faq,
 html[data-boot-view="pdf"] #image-suite-hero,
 html[data-boot-view="pdf"] #excel-suite-hero,
-html[data-boot-view="pdf"] #office-suite-hero,
-html[data-boot-view="pdf"] #text-suite-hero,
 html[data-boot-view="image"] #press-hero,
 html[data-boot-view="image"] #how-it-works,
 html[data-boot-view="image"] #faq,
 html[data-boot-view="image"] #pdf-suite-hero,
 html[data-boot-view="image"] #excel-suite-hero,
-html[data-boot-view="image"] #office-suite-hero,
-html[data-boot-view="image"] #text-suite-hero,
 html[data-boot-view="excel"] #press-hero,
 html[data-boot-view="excel"] #how-it-works,
 html[data-boot-view="excel"] #faq,
 html[data-boot-view="excel"] #pdf-suite-hero,
 html[data-boot-view="excel"] #image-suite-hero,
-html[data-boot-view="excel"] #office-suite-hero,
-html[data-boot-view="excel"] #text-suite-hero,
-html[data-boot-view="office"] #press-hero,
-html[data-boot-view="office"] #how-it-works,
-html[data-boot-view="office"] #faq,
-html[data-boot-view="office"] #pdf-suite-hero,
-html[data-boot-view="office"] #image-suite-hero,
-html[data-boot-view="office"] #excel-suite-hero,
-html[data-boot-view="office"] #text-suite-hero,
-html[data-boot-view="text"] #press-hero,
-html[data-boot-view="text"] #how-it-works,
-html[data-boot-view="text"] #faq,
-html[data-boot-view="text"] #pdf-suite-hero,
-html[data-boot-view="text"] #image-suite-hero,
-html[data-boot-view="text"] #excel-suite-hero,
-html[data-boot-view="text"] #office-suite-hero,
 html[data-boot-view="tool"] #home-view {
   display: none !important;
 }
 
 html[data-boot-view="pdf"] #pdf-suite-hero,
 html[data-boot-view="image"] #image-suite-hero,
-html[data-boot-view="excel"] #excel-suite-hero,
-html[data-boot-view="office"] #office-suite-hero,
-html[data-boot-view="text"] #text-suite-hero {
+html[data-boot-view="excel"] #excel-suite-hero {
   display: block !important;
 }
 
 /* Hide unhydrated default tool heading during suite boot so it never flashes */
 html[data-boot-view="pdf"] #all-tools,
 html[data-boot-view="image"] #all-tools,
-html[data-boot-view="excel"] #all-tools,
-html[data-boot-view="office"] #all-tools,
-html[data-boot-view="text"] #all-tools {
+html[data-boot-view="excel"] #all-tools {
   visibility: hidden !important;
 }
 
-/* Prevent color fade/flash from default red to suite color on initial refresh paint */
+/* Prevent color fade/flash from default red to blue/green on initial refresh paint */
 html[data-boot-view] .brand-accent,
 html[data-boot-view] .nav-count,
 html[data-boot-view] .section-count,
@@ -178,9 +126,7 @@ html[data-boot-view] .nav-links a {
 /* Pre-highlight the exact active suite tab before app.js runs */
 html[data-boot-view="pdf"] .nav-links a[data-nav="pdf"],
 html[data-boot-view="image"] .nav-links a[data-nav="image"],
-html[data-boot-view="excel"] .nav-links a[data-nav="excel"],
-html[data-boot-view="office"] .nav-links a[data-nav="office"],
-html[data-boot-view="text"] .nav-links a[data-nav="text"] {
+html[data-boot-view="excel"] .nav-links a[data-nav="excel"] {
   background: var(--accent-tint);
   color: var(--accent);
   box-shadow: inset 0 -3px 0 var(--accent);
@@ -188,9 +134,7 @@ html[data-boot-view="text"] .nav-links a[data-nav="text"] {
 
 html[data-boot-view="pdf"] .nav-links a[data-nav="pdf"] .nav-count,
 html[data-boot-view="image"] .nav-links a[data-nav="image"] .nav-count,
-html[data-boot-view="excel"] .nav-links a[data-nav="excel"] .nav-count,
-html[data-boot-view="office"] .nav-links a[data-nav="office"] .nav-count,
-html[data-boot-view="text"] .nav-links a[data-nav="text"] .nav-count {
+html[data-boot-view="excel"] .nav-links a[data-nav="excel"] .nav-count {
   border-color: var(--accent);
   background: var(--accent);
   color: #ffffff;
@@ -1829,13 +1773,12 @@ code {
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
-  white-space: nowrap;
   color: var(--accent);
   line-height: 1;
   background: var(--paper);
-  padding: 2px 4px;
+  padding: 2px 5px;
   border: 1px solid var(--accent);
 }
 
@@ -3066,23 +3009,6 @@ code {
   background-size: 28px 28px;
 }
 
-.suite-hero--office {
-  background-color: var(--sheet);
-  background-image:
-    repeating-linear-gradient(
-      -45deg,
-      color-mix(in srgb, var(--accent) 6%, transparent) 0 1px,
-      transparent 1px 22px
-    );
-}
-
-.suite-hero--text {
-  background-color: var(--sheet);
-  background-image:
-    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 8%, transparent) 1px, transparent 1px);
-  background-size: 100% 24px;
-}
-
 .suite-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.8fr);
@@ -3268,23 +3194,6 @@ code {
   background: #2fb36c;
 }
 
-.suite-banner-kicker--office {
-  background: #5b3fd9;
-}
-
-[data-theme="dark"] .suite-banner-kicker--office {
-  background: #8b75ff;
-}
-
-.suite-banner-kicker--text {
-  background: #b45309;
-}
-
-[data-theme="dark"] .suite-banner-kicker--text {
-  background: #f59e0b;
-  color: #171614;
-}
-
 .suite-banner-count {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -3443,7 +3352,7 @@ code {
 }
 
 .section-heading-intel {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .section-count {
@@ -6428,110 +6337,7 @@ input[type="number"] {
   background: color-mix(in srgb, #e0a526 18%, transparent);
 }
 
-/* ---- Text & Dev Studio + Unified Backend DocuFlow Tools ---- */
-.tt-shell,
-.stage-text-tool {
-  max-width: 1120px;
-}
-.tt-workbench,
-.df-workbench {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.tt-textarea {
-  width: 100%;
-  min-height: 140px;
-  padding: 10px 12px;
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  line-height: 1.5;
-  resize: vertical;
-}
-.tt-opts,
-.tt-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-.tt-primary,
-.df-run-btn {
-  min-height: 38px;
-  padding: 0 18px;
-  white-space: nowrap;
-}
-.tt-stat-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 8px;
-}
-.tt-stat-card {
-  border: 1.5px solid var(--rule);
-  background: var(--paper);
-  padding: 10px 12px;
-  text-align: center;
-}
-.tt-stat-val {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--accent);
-  line-height: 1.1;
-}
-.tt-stat-lbl {
-  margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-.tt-diff-out {
-  border: 1.5px solid var(--rule);
-  background: var(--sheet);
-  max-height: 52vh;
-  overflow: auto;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-}
-.tt-diff-out:empty {
-  display: none;
-}
-.tt-diff-line {
-  padding: 2px 10px;
-  white-space: pre-wrap;
-  word-break: break-word;
-  border-bottom: 1px solid var(--rule-light);
-}
-.tt-diff-add {
-  background: color-mix(in srgb, #2fb36c 18%, transparent);
-}
-.tt-diff-del {
-  background: color-mix(in srgb, #e5493a 16%, transparent);
-}
-.tt-code-canvas {
-  max-width: 100%;
-  max-height: 360px;
-  width: auto;
-  margin: 0 auto;
-  background: #ffffff;
-  border: 1.5px solid var(--ink);
-}
-.df-json-out {
-  margin: 0;
-  padding: 14px;
-  border: 1.5px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.45;
-  max-height: 56vh;
-  overflow: auto;
-}
-
-/* ---- Direct Small-Square Wave Reveal (Theme & Suite Switch) ---- */
+/* ---- Direct Small-Square Wave Reveal (Theme & PDF ↔ Image ↔ Excel Switch) ---- */
 .theme-sq-overlay {
   position: fixed;
   inset: 0;
